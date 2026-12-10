@@ -438,6 +438,9 @@ ol.inst b{color:var(--ink)}
   #rxSheet .rx-memo td{border:1px solid #000;padding:5px 8px;font-size:11px;height:22px;vertical-align:middle}
   #rxSheet .rx-sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:5px;
     border-top:1px solid #000;font-size:11px}
+  /* 처방을 넣지 않은 채 Ctrl+P 를 눌렀을 때 빈 종이 대신 안내를 찍는다 */
+  #rxSheet:empty::after{content:'처방을 입력해 계산한 뒤 「🖨️ 인쇄」를 눌러 주세요.';display:block;
+    padding:20px 16px;border:1px dashed #888;font-size:12px;color:#333}
 }
 </style>
 </head>
