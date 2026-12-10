@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131A18" media="(prefers-color-scheme: dark)">
+<title>가온자리 진료 보조 툴</title>
+<meta name="description" content="합방기 · 동씨침 · 증상 설명 · 자가 체크 통합 진료 보조 — 가온자리 모임 한의사용 도구">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://assist.gaonnarae.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="가온자리 진료 보조 툴">
+<meta property="og:title" content="가온자리 진료 보조 툴">
+<meta property="og:description" content="합방기 · 동씨침 · 증상 설명 · 자가 체크 통합 진료 보조">
+<meta property="og:url" content="https://assist.gaonnarae.com/">
+<meta property="og:image" content="https://assist.gaonnarae.com/og-image.png?v=20261210">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="가온자리한의원">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가온자리 진료 보조 툴">
+<meta name="twitter:description" content="합방기 · 동씨침 · 증상 설명 · 자가 체크 통합 진료 보조">
+<meta name="twitter:image" content="https://assist.gaonnarae.com/og-image.png?v=20261210">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="진료 보조">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   가온자리 진료 보조 툴 — 가온자리 모임 공용 (assist.gaonnarae.com)
+   합방기 · 동씨침 · 증상 설명 · 자가 체크
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#F4F0E6; --paper-2:#EFEAdc; --card:#FFFDF7;
+  --ink:#17211E; --ink-2:#3E4A45; --muted:#7B857E;
+  --line:#DBD4C2; --line-soft:#E8E2D2;
+  --jade:#0E6B60; --jade-2:#0A4A43; --jade-soft:#E2EDE8; --jade-line:#BAD5CD;
+  --seal:#A9452A; --seal-soft:#F8E8E2;
+  --amber:#9A6A22; --amber-soft:#F6EEDC;
+  --shadow:0 1px 0 rgba(23,33,30,.04), 0 8px 24px -18px rgba(23,33,30,.5);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131A18; --paper-2:#0F1614; --card:#1B2422;
+    --ink:#EDE8DC; --ink-2:#C2C9C3; --muted:#8B958E;
+    --line:#2C3833; --line-soft:#242E2A;
+    --jade:#48AC9B; --jade-2:#63C4B2; --jade-soft:#1B2C29; --jade-line:#2F4A44;
+    --seal:#DE8365; --seal-soft:#33221D;
+    --amber:#D9A45B; --amber-soft:#2C2620;
+    --shadow:0 1px 0 rgba(0,0,0,.2), 0 10px 30px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(120% 60% at 50% -10%, var(--jade-soft) 0%, transparent 60%),
+                   repeating-linear-gradient(to bottom, transparent 0 27px, rgba(23,33,30,.028) 27px 28px);
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  min-height:100vh; min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(120% 60% at 50% -10%, #16241F 0%, transparent 60%), repeating-linear-gradient(to bottom, transparent 0 27px, rgba(255,255,255,.02) 27px 28px);} }
+h1,h2,h3,h4{font-family:'Hahmlet','Pretendard',serif; font-weight:600; letter-spacing:-.02em; margin:0}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+input,textarea,select{font:inherit; color:inherit}
+a{color:var(--jade); text-decoration:none}
+[hidden]{display:none !important}
+
+/* ── 머리 ─────────────────────────────────────────────────────────── */
+#top{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter:saturate(140%) blur(14px); -webkit-backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--jade);display:grid;place-items:center;box-shadow:0 4px 12px -6px var(--jade)}
+.mark svg{width:19px;height:19px}
+.brand{min-width:0;flex:1}
+.brand b{display:block;font-family:'Hahmlet',serif;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:-1px}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  padding:7px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);font-size:12.5px;color:var(--ink-2);text-decoration:none;
+}
+.pill:active{transform:translateY(1px)}
+.pill svg{width:13px;height:13px;opacity:.7}
+
+/* ── 본문 ─────────────────────────────────────────────────────────── */
+#main{padding:14px 16px calc(88px + env(safe-area-inset-bottom)); max-width:1120px; margin:0 auto}
+.pane{display:block}
+.pane[hidden]{display:none}
+
+/* 공통 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.subchips{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.subchips::-webkit-scrollbar{display:none}
+.subchips button{
+  flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-2);font-size:13.5px;font-weight:500;white-space:nowrap;
+}
+.subchips button.on{background:var(--jade);border-color:var(--jade);color:#fff}
+html[data-wide] .subchips button{font-size:14px}
+
+.sec-head{display:flex;align-items:center;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+.sec-head h2{white-space:nowrap}
+.sec-head button{flex:none;white-space:nowrap}
+.sec-head .grow{flex:1 1 0;min-width:0}
+.sec-head small{order:3;flex-basis:100%;margin-top:-2px;line-height:1.4}
+.sec-head h2{font-size:16px}
+.sec-head small{font-size:11.5px;color:var(--muted)}
+.sec-head .grow{flex:1}
+
+/* ── 합방기 ───────────────────────────────────────────────────────── */
+.grid-hab{display:grid;gap:12px}
+@media (min-width:900px){ .grid-hab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start} .grid-hab>.card+.card{position:sticky;top:70px} }
+
+.card-head{display:flex;align-items:center;gap:8px;padding:12px 14px 0}
+.card-head h3{font-size:14.5px}
+.card-head .grow{flex:1}
+.tagline{font-size:11px;color:var(--muted)}
+.card-body{padding:10px 14px 14px}
+
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
+.fld .sub{font-weight:400;color:var(--muted);font-size:11px;margin-left:4px}
+.inp,textarea.inp,select.inp{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper);font-size:16px;color:var(--ink);outline:none;
+  -webkit-appearance:none; appearance:none;
+}
+.inp:focus,textarea.inp:focus{border-color:var(--jade);box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 16%, transparent)}
+textarea.inp{resize:vertical;min-height:66px;line-height:1.5}
+.inp::placeholder{color:var(--muted);opacity:.75}
+#fFormula{font-size:18px;font-weight:600;letter-spacing:.01em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:10px}
+
+.guide{
+  margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--jade-soft);
+  border:1px solid var(--jade-line);font-size:12.5px;color:var(--ink-2);line-height:1.5;
+}
+.guide b{color:var(--jade-2)}
+.guide .warnline{color:var(--seal);font-weight:600}
+
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button.primary{
+  padding:11px 16px;border-radius:10px;background:var(--jade);color:#fff;font-weight:600;font-size:14px;
+  box-shadow:0 6px 16px -10px var(--jade);
+}
+button.primary:active{transform:translateY(1px)}
+button.ghost{
+  padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);font-size:13.5px;font-weight:500;
+}
+button.ghost:active{background:var(--paper)}
+button.danger{border:1px solid var(--seal);background:transparent;color:var(--seal);padding:10px 14px;border-radius:10px;font-size:13.5px}
+
+/* 결과 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border-radius:10px;overflow:hidden;margin:2px 0 12px}
+.stats div{background:var(--card);padding:9px 6px;text-align:center}
+.stats dt{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.stats dd{margin:2px 0 0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;font-family:'Hahmlet',serif}
+.stats dd small{font-size:10.5px;font-weight:400;color:var(--muted);margin-left:1px;font-family:'Pretendard',sans-serif}
+.stats .hero dd{color:var(--jade-2)}
+
+.herbhead{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:0 2px 4px}
+.herbgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+@media (min-width:520px){ .herbgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.herbgrid li{display:flex;align-items:baseline;gap:6px;padding:5px 2px;min-width:0}
+.herbgrid li:nth-child(odd){border-radius:6px}
+.herbgrid .hn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.herbgrid .hg{font-variant-numeric:tabular-nums;font-weight:600;font-size:13.5px;border-bottom:2px solid var(--jade-line);padding-bottom:1px}
+.herbgrid .ht{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted);min-width:34px;text-align:right}
+.empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* 찾기·목록 */
+.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.list li+li{border-top:1px solid var(--line-soft)}
+.list button{display:flex;width:100%;gaps:8px;gap:10px;align-items:center;padding:10px 12px;text-align:left;gap:10px}
+.list button:active{background:var(--paper)}
+.list .nm{font-weight:600;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .meta{font-size:11px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.list .plus{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--jade-line);color:var(--jade);display:grid;place-items:center;font-size:14px;line-height:1}
+.list .cnt{flex:none;font-size:10.5px;color:var(--muted)}
+.searchbar{display:flex;gap:8px;margin-bottom:10px}
+.searchbar .inp{font-size:15px}
+
+/* 추천 처방 카드 */
+.recs{display:grid;gap:10px}
+@media (min-width:900px){ .recs{grid-template-columns:1fr 1fr} .sec-head small{order:0;flex-basis:auto;margin-top:0} }
+.rec{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:12px 14px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.rec::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jade)}
+.rec.mine::before{background:var(--amber)}
+.rec .who{font-size:11px;color:var(--jade-2);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.rec.mine .who{color:var(--amber)}
+.rec .who .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+.rec h3{font-size:16px;margin:3px 0 6px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.rec h3 .bx{font-size:10px;font-weight:500;font-family:'Pretendard',sans-serif;padding:2px 6px;border-radius:999px;background:var(--jade-soft);color:var(--jade-2);border:1px solid var(--jade-line)}
+.rec.mine h3 .bx{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 30%,transparent)}
+.rec .expr{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:7px 9px;line-height:1.5;max-height:66px;overflow:hidden}
+.rec .usebox{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.55}
+.rec .usebox b{color:var(--jade-2);font-weight:600;display:block;font-size:11px;letter-spacing:.02em;margin-bottom:1px}
+.rec .caubox{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--seal-soft);border:1px solid color-mix(in srgb,var(--seal) 24%,transparent);font-size:12px;color:var(--ink-2);line-height:1.5}
+.rec .caubox b{color:var(--seal);font-weight:600;display:block;font-size:11px;letter-spacing:.02em;margin-bottom:1px}
+.rec .acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.rec .acts .ghost{padding:8px 12px;font-size:12.5px}
+.rec .acts .fill{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+.rec .calc{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:7px}
+.rec .calc b{color:var(--ink-2);font-weight:600}
+
+/* ── 시트(입력·상세) ──────────────────────────────────────────────── */
+#sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(12,20,18,.46);backdrop-filter:blur(2px)}
+.sheet-panel{
+  position:relative;width:100%;max-width:620px;max-height:88vh;max-height:88dvh;
+  background:var(--paper);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;
+  display:flex;flex-direction:column;box-shadow:0 -20px 50px -30px rgba(0,0,0,.6);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@media (min-width:700px){ #sheet{align-items:center;padding:24px} .sheet-panel{border-radius:20px;border-bottom:1px solid var(--line);max-height:84vh} }
+.sheet-head{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line-soft)}
+.sheet-head b{font-family:'Hahmlet',serif;font-size:15.5px;flex:1}
+.sheet-head .x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card)}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet-actions{display:flex;gap:8px;margin-top:14px}
+.sheet-actions .primary{flex:1}
+.hint{font-size:11.5px;color:var(--muted);margin:-4px 0 10px;line-height:1.5}
+.preview{font-size:12px;color:var(--ink-2);background:var(--jade-soft);border:1px solid var(--jade-line);border-radius:8px;padding:7px 9px;margin-top:6px}
+
+/* ── 동씨침 ───────────────────────────────────────────────────────── */
+.ds-card{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);margin-bottom:10px}
+.ds-card h3{font-size:15.5px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ds-card h3 .g{font-size:10.5px;font-family:'Pretendard',sans-serif;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.alts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.alts li{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+.alts .rk{flex:none;font-size:10.5px;color:var(--muted);width:38px}
+.pchip{font-size:12.5px;padding:3px 8px;border-radius:7px;border:1px solid var(--jade-line);background:var(--jade-soft);color:var(--jade-2);font-weight:500;white-space:nowrap}
+.pchip.plain{border-color:var(--line);background:var(--paper);color:var(--ink-2)}
+.ds-note{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;line-height:1.55}
+.ds-note b{font-size:11px;color:var(--jade-2);letter-spacing:.02em;display:block;margin-bottom:1px;font-weight:600}
+.ds-src{font-size:10.5px;color:var(--muted);margin:6px 0 0}
+.pt-row{display:flex;align-items:center;gap:10px;padding:9px 12px;width:100%;text-align:left}
+.pt-no{font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--jade-2);font-weight:600;min-width:44px}
+.pt-nm{font-weight:600;font-size:14.5px}
+.pt-h{font-size:11px;color:var(--muted);margin-left:2px}
+.pt-loc{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+
+.kv{margin:0 0 9px}
+.kv dt{font-size:10.5px;color:var(--muted);letter-spacing:.02em;margin-bottom:1px}
+.kv dd{margin:0;font-size:13.5px;color:var(--ink);line-height:1.55}
+.guide-sec{border-top:1px solid var(--line-soft);padding:12px 14px 2px}
+.guide-sec h3{font-size:15px;margin-bottom:6px}
+.guide-sec > div{margin:0 0 7px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+
+/* ── 증상 설명 ────────────────────────────────────────────────────── */
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.cats button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.di-list{list-style:none;margin:0;padding:0}
+.di-list li{border-bottom:1px solid var(--line-soft)}
+.di-list button{display:block;width:100%;text-align:left;padding:10px 4px}
+.di-list .t{display:flex;align-items:baseline;gap:8px}
+.di-list .n{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:26px}
+.di-list .nm{font-weight:600;font-size:14.5px;flex:1;min-width:0}
+.di-list .pg{font-size:10.5px;color:var(--jade-2);font-variant-numeric:tabular-nums;flex:none}
+.di-list .sm{font-size:12px;color:var(--muted);margin:1px 0 0 34px;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+#viewer{position:fixed;inset:0;z-index:80;background:var(--paper-2);display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.v-head{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line);background:var(--card)}
+.v-head .x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--paper)}
+.v-title{flex:1;min-width:0}
+.v-title b{display:block;font-family:'Hahmlet',serif;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-title small{display:block;font-size:10.5px;color:var(--muted)}
+.v-stage{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:14px 12px;-webkit-overflow-scrolling:touch;background:var(--paper-2)}
+.v-stage.zoom{align-items:flex-start;justify-content:flex-start}
+.v-cap{max-width:520px;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.55}
+.v-cap b{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:2px;font-weight:500}
+.v-stage.zoom .v-cap{display:none}
+.v-page{
+  width:100%;max-width:960px;aspect-ratio:16/9;background-size:400% 300%;background-repeat:no-repeat;
+  border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px -22px rgba(0,0,0,.7);background-color:#fff;flex:none;
+}
+.v-stage.zoom .v-page{width:300%;max-width:none}
+@media (min-width:900px){ .v-stage.zoom .v-page{width:175%} }
+.v-foot{display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.v-foot button{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--paper);font-size:13px}
+.v-foot button:disabled{opacity:.35}
+.v-foot .no{flex:1;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.jump{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.jump input{width:56px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:13px;text-align:center}
+
+/* ── 자가 체크 ────────────────────────────────────────────────────── */
+.sc-card{display:flex;align-items:center;gap:10px;width:100%;padding:11px 13px;text-align:left;border-bottom:1px solid var(--line-soft)}
+.sc-card .no{width:24px;flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-card .nm{font-weight:600;font-size:14.5px;flex:1;min-width:0}
+.sc-card .ct{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);flex:none}
+.sc-card .ct.mixed{color:var(--jade-2);border-color:var(--jade-line);background:var(--jade-soft)}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--jade);margin-bottom:8px;padding:4px 2px}
+.sc-head h2{font-size:18px}
+.sc-q{font-size:13.5px;color:var(--muted);margin-top:2px}
+.sc-kick{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.sc-intro{font-size:12.5px;color:var(--ink-2);background:var(--jade-soft);border-left:3px solid var(--jade);padding:8px 10px;border-radius:0 8px 8px 0;margin:10px 0}
+.grp{margin:12px 0 0}
+.grp h3{font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:6px;letter-spacing:.01em}
+label.item{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px dotted var(--line);cursor:pointer}
+label.item input{position:absolute;opacity:0;width:0;height:0}
+label.item .box{width:19px;height:19px;flex:none;border:1.5px solid var(--line);border-radius:5px;background:var(--card);margin-top:1px;position:relative;transition:.12s}
+label.item input:checked+.box{background:var(--jade);border-color:var(--jade)}
+label.item input:checked+.box::after{content:'';position:absolute;left:5px;top:2px;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+label.item .txt{font-size:14px;line-height:1.5}
+label.item input:checked~.txt{color:var(--jade-2);font-weight:500}
+.pick{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pick button{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pick button[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+.srow{padding:9px 0;border-bottom:1px dotted var(--line)}
+.srow .st{font-size:14px;line-height:1.5;margin-bottom:6px}
+.step{display:flex;gap:10px;padding:10px 0;border-bottom:1px dotted var(--line);cursor:pointer}
+.step .sb{flex:none;width:44px;font-size:10.5px;color:var(--jade-2);font-weight:600;padding-top:1px}
+.step .h{font-size:13.5px;line-height:1.5}
+.step .b{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.step[data-done="1"] .sb{color:var(--muted)}
+.step[data-done="1"] .h{color:var(--jade-2);font-weight:500}
+.gcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:7px;background:var(--card)}
+.gcard>button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13.5px;font-weight:600;text-align:left}
+.gcard .gbody{display:none;padding:0 12px 10px}
+.gcard[aria-expanded="true"] .gbody{display:block}
+.gcard ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.gcard li{margin:2px 0}
+.verdict{margin:14px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.55;padding-top:10px;border-top:1px solid var(--line)}
+.verdict b{font-size:10.5px;color:var(--muted);display:block;margin-bottom:2px;letter-spacing:.02em}
+.note{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.sc-result{
+  position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:46;
+  display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;
+  border:1px solid var(--line);background:color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter:saturate(150%) blur(12px);-webkit-backdrop-filter:saturate(150%) blur(12px);
+  box-shadow:0 10px 30px -18px rgba(0,0,0,.5);max-width:560px;margin:0 auto;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.sc-result.peek{transform:translateY(calc(100% + 84px));opacity:0;pointer-events:none}
+@media (min-width:900px){ .sc-result{left:50%;right:auto;transform:translateX(-50%);width:540px}
+  .sc-result.peek{transform:translateX(-50%) translateY(calc(100% + 84px))} }
+#scDetail{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+.stamp{flex:none;width:46px;height:46px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-family:'Hahmlet',serif;font-size:11px;line-height:1.15;text-align:center;color:var(--muted)}
+.stamp[data-state="warn"]{border-color:var(--seal);color:var(--seal);background:var(--seal-soft);transform:rotate(-4deg)}
+.stamp[data-state="ok"]{border-color:var(--jade);color:var(--jade);background:var(--jade-soft)}
+.resline{font-weight:600;font-size:14.5px}
+.resline[data-state="warn"]{color:var(--seal)}
+.resline[data-state="ok"]{color:var(--jade-2)}
+.resub{font-size:11.5px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.sc-actions{display:flex;gap:8px;margin-top:12px}
+.copybar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.copybar button{flex:1 1 104px;min-width:0;min-height:40px;padding:9px 8px;border-radius:9px;
+  border:1px solid var(--jade-line);background:var(--jade-soft);color:var(--jade-2);
+  font-size:12.5px;font-weight:600;line-height:1.25;text-align:center;white-space:normal;word-break:keep-all}
+.copybar button:active{background:var(--jade);border-color:var(--jade);color:#fff}
+.copybar button.ok{background:var(--jade);border-color:var(--jade);color:#fff}
+.copybar + .sc-intro{margin-top:8px}
+
+/* 넓은 화면: 목록·폼은 한 줄이 너무 길어지지 않게 폭을 제한한다 */
+@media (min-width:900px){
+  #pane-sc #scListWrap, #scDetail, #pane-di, #pane-ds{max-width:860px;margin-left:auto;margin-right:auto}
+}
+
+/* ── 탭 ───────────────────────────────────────────────────────────── */
+#tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:6px 8px calc(4px + env(safe-area-inset-bottom));
+  background:var(--paper);
+  border-top:1px solid var(--line);
+  box-shadow:0 -6px 18px -14px rgba(0,0,0,.35);
+}
+#tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--muted);background:transparent;-webkit-tap-highlight-color:transparent;outline:none}
+#tabs button:focus-visible{box-shadow:0 0 0 2px var(--jade-line)}
+#tabs .mk{font-family:'Hahmlet',serif;font-size:16px;line-height:1.1;opacity:.55}
+#tabs .lb{font-size:10.5px;letter-spacing:.01em}
+#tabs button.on{color:var(--jade-2)}
+#tabs button.on .mk{opacity:1;color:var(--jade)}
+#tabs button.on .lb{font-weight:600}
+#tabs button.on .mk{text-shadow:0 3px 10px color-mix(in srgb, var(--jade) 30%, transparent)}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:90;
+  background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.18s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+body[data-sc] #toast{bottom:calc(152px + env(safe-area-inset-bottom))}
+
+.foot{margin:14px 0 0;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.foot a{border-bottom:1px solid var(--jade-line);padding-bottom:1px}
+ol.inst{margin:2px 0 0;padding-left:19px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+ol.inst li{margin:0 0 5px}
+ol.inst b{color:var(--ink)}
+.sheet-body p.hint{margin:0 0 10px}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="#fff" stroke-width="1.4" opacity=".85"/><circle cx="12" cy="12" r="2.6" fill="#fff"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>
+  </div>
+  <div class="brand">
+    <b>가온자리 진료 보조</b>
+    <small>가온자리 모임 · 합방 · 동씨침 · 증상 · 자가체크</small>
+  </div>
+  <button class="pill" id="btnInstall" type="button" aria-label="홈 화면에 추가하는 방법">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.6h3"/></svg>
+    홈 화면
+  </button>
+</header>
+
+<main id="main" role="application" aria-label="가온자리 진료 보조 툴">
+
+<!-- ═══ 1. 합방기 ═══════════════════════════════════════════════════ -->
+<div class="pane" id="pane-hab">
+  <div class="subchips" id="habSub">
+    <button data-hv="calc" class="on">계산</button>
+    <button data-hv="find">처방 찾기</button>
+    <button data-hv="rec">추천 처방</button>
+    <button data-hv="custom">내 상용방</button>
+  </div>
+
+  <div class="hv" id="hv-calc">
+    <div class="grid-hab">
+      <div class="card">
+        <div class="card-head">
+          <h3>처방 입력</h3>
+          <span class="grow"></span>
+          <span class="tagline">중복 약재는 큰 용량(MAX)</span>
+        </div>
+        <div class="card-body">
+          <label class="fld">
+            <span>처방 <em class="sub">예: 백인3 방지2 포방기2</em></span>
+            <input class="inp" id="fFormula" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="백인3 방지2">
+          </label>
+          <label class="fld">
+            <span>추가·가감 약재 <em class="sub">+더하기 −빼기</em></span>
+            <input class="inp" id="fHerbs" autocomplete="off" placeholder="석고 5 인삼 4 −지모 6">
+          </label>
+          <div class="row2">
+            <label class="fld"><span>체중 (kg)</span><input class="inp" id="fWeight" inputmode="decimal" placeholder="45kg 기준"></label>
+            <label class="fld"><span>복용 일수</span><input class="inp" id="fDays" inputmode="numeric" value="10"></label>
+          </div>
+          <div class="guide" id="fGuide">처방명을 넣으면 첩수·봉수와 약재량이 바로 계산됩니다.</div>
+          <div class="btnrow">
+            <button class="ghost" id="btnAlias">약어 사전</button>
+            <button class="ghost" id="btnClear">지우기</button>
+            <button class="ghost" id="btnSaveRec">이 조합을 추천 처방으로 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>합방 결과</h3>
+          <span class="grow"></span>
+          <span class="tagline" id="fStamp"></span>
+        </div>
+        <div class="card-body">
+          <div class="stats" id="fStats" hidden>
+            <div><dt>약재</dt><dd><span id="stCount">0</span><small>종</small></dd></div>
+            <div><dt>1첩</dt><dd><span id="stPer">0</span><small>g</small></dd></div>
+            <div class="hero"><dt>첩수</dt><dd><span id="stChub">0</span><small>첩</small></dd></div>
+            <div class="hero"><dt>총량</dt><dd><span id="stTotal">0</span><small>g</small></dd></div>
+          </div>
+          <div id="fEmpty" class="empty">처방을 넣으면 약재별 1첩·총량이 여기에 나옵니다.</div>
+          <div id="fUnknown" class="guide" hidden style="background:var(--seal-soft);border-color:color-mix(in srgb,var(--seal) 30%,transparent);color:var(--seal)"></div>
+          <div id="fHerbWrap" hidden>
+            <div class="herbhead"><span>약재</span><span>1첩 g / 총 g</span></div>
+            <ul class="herbgrid" id="fHerbList"></ul>
+            <div class="btnrow"><button class="primary" id="btnCopy">조제지 보기</button><span class="tagline" id="fPackInfo"></span></div>
+          </div>
+          <div id="fDetail" class="hint" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <a href="https://mujusang.github.io/habbang/" target="_blank" rel="noopener">표준 합방기 웹 열기</a>
+      <span>정본 2026-12-09 · 551처방</span>
+    </div>
+  </div>
+
+  <div class="hv" id="hv-find" hidden>
+    <div class="searchbar"><input class="inp" id="findQ" placeholder="처방명·약어·약재로 찾기 (예: 방기, 사심)" autocomplete="off"></div>
+    <div class="hint" id="findHint">처방을 누르면 계산기에 붙습니다.</div>
+    <ul class="list" id="findList"></ul>
+  </div>
+
+  <div class="hv" id="hv-rec" hidden>
+    <div class="sec-head">
+      <h2>추천 처방</h2>
+      <small>카드를 누르면 계산기에 채워집니다 · ＋ 추가로 모임 조합을 올려 둡니다</small>
+      <span class="grow"></span>
+      <button class="ghost" id="addRec" aria-label="추천 처방 추가">＋ 추가</button>
+    </div>
+    <div class="recs" id="recList"></div>
+  </div>
+
+  <div class="hv" id="hv-custom" hidden>
+    <div class="sec-head">
+      <h2>내 상용방</h2>
+      <small>기본 처방 DB와 따로 저장됩니다 · ＋ 추가에서 이름·약재·그램수·추천자를 넣습니다</small>
+      <span class="grow"></span>
+      <button class="ghost" id="addCustom" aria-label="상용방 추가">＋ 추가</button>
+    </div>
+    <div class="recs" id="customList"></div>
+    <div class="hint" style="margin-top:12px">기본 처방 551방은 정본(<span id="hbEdition"></span>) 그대로이고, 여기에 올린 상용방은 이 브라우저(기기)에만 저장됩니다 — 다른 사람 화면이나 다른 기기로는 넘어가지 않고, 서버로도 보내지 않습니다.</div>
+  </div>
+</div>
+
+<!-- ═══ 2. 동씨침 ═══════════════════════════════════════════════════ -->
+<div class="pane" id="pane-ds" hidden>
+  <div class="searchbar"><input class="inp" id="dsQ" placeholder="증상·혈명·번호·주치로 찾기 (예: 두통, 영골, 88.17)" autocomplete="off"></div>
+  <div class="subchips" id="dsSub">
+    <button data-dsk="rec" class="on">증상 처방 <span id="dsCntRec"></span></button>
+    <button data-dsk="pt">기혈 도감 <span id="dsCntPt"></span></button>
+    <button data-dsk="gd">침법 가이드</button>
+  </div>
+  <div id="dsBody"></div>
+</div>
+
+<!-- ═══ 3. 증상 설명 ════════════════════════════════════════════════ -->
+<div class="pane" id="pane-di" hidden>
+  <div class="searchbar"><input class="inp" id="diQ" placeholder="증상·질환명으로 찾기 (예: 디스크, 갱년기, 어지럼)" autocomplete="off"></div>
+  <div class="cats" id="diCats"></div>
+  <div class="hint" id="diHint">항목을 누르면 원문 쪽이 바로 열립니다.</div>
+  <ul class="di-list" id="diList"></ul>
+</div>
+
+<!-- ═══ 4. 자가 체크 ════════════════════════════════════════════════ -->
+<div class="pane" id="pane-sc" hidden>
+  <div id="scListWrap">
+    <div class="searchbar"><input class="inp" id="scQ" placeholder="검진표 찾기 (예: 목디스크, 화병, 아토피)" autocomplete="off"></div>
+    <div class="cats" id="scCats"></div>
+    <div class="card" style="overflow:hidden"><div id="scList"></div></div>
+  </div>
+  <div id="scDetail" hidden></div>
+</div>
+
+</main>
+
+<nav id="tabs">
+  <button data-tab="hab" class="on"><span class="mk">合</span><span class="lb">합방기</span></button>
+  <button data-tab="ds"><span class="mk">鍼</span><span class="lb">동씨침</span></button>
+  <button data-tab="di"><span class="mk">病</span><span class="lb">증상 설명</span></button>
+  <button data-tab="sc"><span class="mk">診</span><span class="lb">자가 체크</span></button>
+</nav>
+
+<div id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true">
+    <div class="sheet-head"><b id="shTitle"></b><button class="x" data-close aria-label="닫기">✕</button></div>
+    <div class="sheet-body" id="shBody"></div>
+  </div>
+</div>
+
+<div id="viewer" hidden>
+  <div class="v-head">
+    <button class="x" id="vClose" aria-label="닫기">✕</button>
+    <div class="v-title"><b id="vTitle"></b><small id="vMeta"></small></div>
+    <button class="ghost" id="vZoom" style="padding:7px 11px;font-size:12px">확대</button>
+  </div>
+  <div class="v-stage" id="vStage">
+    <div class="v-page" id="vPage" role="img" aria-label=""></div>
+    <div class="v-cap" id="vCap"></div>
+  </div>
+  <div class="v-foot">
+    <button id="vPrev">‹ 이전</button>
+    <span class="no" id="vNo">1 / 479</span>
+    <label class="jump">쪽 <input id="vJump" inputmode="numeric" value="1"></label>
+    <button id="vNext">다음 ›</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="data/habbang.js"></script>
+<script src="calc.js"></script>
+<script src="data/dongssi.js"></script>
+<script src="data/disease.js"></script>
+<script src="data/selfcheck.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   앱 — 가온자리 모임 공용 웹 (assist.gaonnarae.com)
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+/* ── helpers ─────────────────────────────────────────────────────── */
+var $ = function(s,r){ return (r||document).querySelector(s); };
+var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(n){ var v = Math.round(n*10)/10; return (Math.abs(v-Math.round(v))<1e-9) ? String(Math.round(v)) : v.toFixed(1); }
+function intg(n){ return String(Math.round(n)); }
+var toastTimer;
+function toast(msg){
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+}
+function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function load(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function drop(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function keysOf(prefix){
+  var out = [];
+  try{ for (var i=0;i<localStorage.length;i++){ var k = localStorage.key(i); if (k && k.indexOf(prefix)===0) out.push(k); } }catch(e){}
+  return out;
+}
+function sess(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+function sessGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+
+/* ── 탭 ──────────────────────────────────────────────────────────── */
+var state = { tab:'hab', habView:'calc', dsKind:'rec', diCat:'전체', scCat:'전체' };
+
+function showTab(t){
+  state.tab = t; sess('ca.tab', t);
+  $$('.pane').forEach(function(p){ p.hidden = (p.id !== 'pane-'+t); });
+  $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === t); });
+  window.scrollTo({ top: 0 });
+  if (t === 'ds' && !dsReady) initDS();
+  if (t === 'di' && !diReady) initDI();
+  if (t === 'sc' && !scReady) initSC();
+  if (t === 'hab' && !habReady) initHAB();
+}
+$$('#tabs button').forEach(function(b){ b.onclick = function(){ showTab(b.dataset.tab); }; });
+$('#btnInstall').onclick = openInstallSheet;
+
+/* ══════════════════════════════════════════════════════════════════
+   1. 합방기
+   ══════════════════════════════════════════════════════════════════ */
+var HB = window.HB, HBEngine = window.HBEngine;
+var habReady = false, CUSTOM = [], RECS = [], curResult = null;
+
+function loadCustoms(){
+  CUSTOM = keysOf('ca.f.').map(function(k){ return load(k, null); }).filter(Boolean);
+  HBEngine.setCustom(CUSTOM);
+}
+function loadRecs(){
+  RECS = keysOf('ca.r.').map(function(k){ return load(k, null); }).filter(Boolean);
+}
+function saveCustom(f){
+  if (!f.id) f.id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  store('ca.f.' + f.id, f); loadCustoms(); renderCustomList(); renderFind($('#findQ').value); renderRecList(); return f;
+}
+function saveRec(r){
+  if (!r.id) r.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+  store('ca.r.' + r.id, r); loadRecs(); renderRecList(); return r;
+}
+
+/* 추천 처방은 사용자가 「＋ 추가」로 올린 것만 보여줍니다 */
+
+function herbLine(herbs){
+  return Object.keys(herbs || {}).map(function(h){ return h + ' ' + num(herbs[h]); }).join(' · ');
+}
+function customAsRec(f){
+  return { id:f.id, name:f.name, sub:'내 상용방', expr:f.name, disp:herbLine(f.herbs),
+           who:f.recommender || '', use:f.usage || '', cau:f.caution || '',
+           herbCount:Object.keys(f.herbs||{}).length, custom:true };
+}
+
+/* ── 계산 ─────────────────────────────────────────────────────────── */
+function recalc(){
+  if (!HBEngine) return;
+  var fText = $('#fFormula').value, hText = $('#fHerbs').value;
+  var days = parseFloat($('#fDays').value) || 10;
+  var w = parseFloat($('#fWeight').value) || 0;
+  var r = HBEngine.combine(fText, hText);
+  var m = HBEngine.metrics(r.herbs, days, w);
+  var names = Object.keys(r.herbs);
+  curResult = { r:r, m:m, fText:fText, hText:hText };
+
+  var unknown = r.unknown || [];
+  var uEl = $('#fUnknown');
+  if (unknown.length) { uEl.hidden = false; uEl.textContent = '미등록 처방: ' + unknown.join(', ') + ' — 이름을 확인하거나 내 상용방에 먼저 등록하세요.'; }
+  else uEl.hidden = true;
+
+  if (!names.length) {
+    $('#fStats').hidden = true; $('#fHerbWrap').hidden = true; $('#fEmpty').hidden = false;
+    $('#fStamp').textContent = '';
+    $('#fGuide').innerHTML = '처방명을 넣으면 첩수·봉수와 약재량이 바로 계산됩니다.';
+    $('#fDetail').textContent = '';
+    return;
+  }
+
+  $('#fEmpty').hidden = true; $('#fStats').hidden = false; $('#fHerbWrap').hidden = false;
+  $('#stCount').textContent = m.count;
+  $('#stPer').textContent = num(m.perChub);
+  $('#stChub').textContent = num(m.chub);
+  $('#stTotal').textContent = num(m.total);
+  $('#fPackInfo').textContent = m.days + '일분 · ' + m.packs + '팩(1일 2회)';
+
+  $('#fHerbList').innerHTML = names.map(function(h){
+    return '<li><span class="hn">' + esc(h) + '</span><span class="hg">' + num(r.herbs[h]) + '</span>' +
+           '<span class="ht">' + intg(r.herbs[h] * m.chub) + '</span></li>';
+  }).join('');
+
+  var ruleTxt = m.ruleLabel + ' × ' + m.days + '일';
+  if (m.weight) ruleTxt += ' × 체중 ' + m.weight + 'kg(' + m.weightRatio.toFixed(2) + '배)';
+  $('#fGuide').innerHTML = '총 <b>' + m.count + '종</b> · ' + ruleTxt + ' → <b>' + num(m.chub) + '첩</b> / ' + m.packs + '봉 · 총 <b>' + num(m.total) + 'g</b>';
+  $('#fStamp').textContent = m.count <= 14 ? '14미 이하' : (m.count <= 19 ? '15~19미' : '20미 이상');
+  $('#fDetail').textContent = r.detail.filter(function(d){ return !d.adjust; }).map(function(d){
+    var label = d.name === d.token ? d.token : d.token + '→' + d.name;
+    return label + (d.multiplier !== 1 ? ' ×' + num(d.multiplier) : '') + ' ' + d.count + '종';
+  }).join(' · ');
+}
+
+function fillFormula(expr, opts){
+  opts = opts || {};
+  $('#fFormula').value = expr;
+  if (opts.herbs != null) $('#fHerbs').value = opts.herbs;
+  recalc();
+  showHabView('calc');
+  window.scrollTo({ top: 0, behavior:'smooth' });
+  $('#fFormula').focus();
+}
+
+/* ── 처방 찾기 ────────────────────────────────────────────────────── */
+var FIND_ALL = null;
+function allFormulas(){
+  if (FIND_ALL) return FIND_ALL;
+  var arr = [];
+  Object.keys(HB.formulas).forEach(function(n){
+    if (n === '14미이하' || n === '20미이상') return;
+    arr.push({ name:n, herbs:HB.formulas[n], custom:false });
+  });
+  CUSTOM.forEach(function(f){ arr.push({ name:f.name, herbs:f.herbs, custom:true, aliases:f.aliases }); });
+  FIND_ALL = arr.sort(function(a,b){ return a.name.localeCompare(b.name,'ko'); });
+  return FIND_ALL;
+}
+function aliasOf(name){
+  var out = [];
+  Object.keys(HB.aliases).forEach(function(a){ if (HB.aliases[a] === name) out.push(a); });
+  CUSTOM.forEach(function(f){ if (f.name === name) (f.aliases||[]).forEach(function(a){ out.push(a); }); });
+  return out;
+}
+function renderFind(q){
+  q = (q || '').trim();
+  var list = allFormulas();
+  if (q) {
+    var qq = q.replace(/\s/g,'');
+    list = list.filter(function(f){
+      if (f.name.indexOf(qq) !== -1) return true;
+      if ((f.aliases||[]).some(function(a){ return a.indexOf(qq) !== -1; })) return true;
+      if (aliasOf(f.name).some(function(a){ return a.indexOf(qq) !== -1; })) return true;
+      return Object.keys(f.herbs).some(function(h){ return h.indexOf(qq) !== -1; });
+    });
+  }
+  list = list.slice(0, 60);
+  var host = $('#findList');
+  if (!list.length) { host.innerHTML = '<li><div class="empty">찾는 처방이 없습니다. 내 상용방에 추가할 수 있습니다.</div></li>'; return; }
+  host.innerHTML = list.map(function(f){
+    var n = Object.keys(f.herbs).length, s = HBEngine.sum(f.herbs);
+    var al = aliasOf(f.name);
+    return '<li><button data-add="' + esc(f.name) + '">' +
+      '<span class="nm">' + esc(f.name) + (al.length ? ' <span class="cnt">' + esc(al.slice(0,3).join('·')) + '</span>' : '') + '</span>' +
+      '<span class="meta">' + n + '종 ' + num(s) + 'g</span>' +
+      '<span class="plus">＋</span></button></li>';
+  }).join('');
+}
+
+/* ── 추천 처방 · 상용방 그리기 ──────────────────────────────────── */
+function recCard(r, kind){
+  var mine = kind === 'custom' || !!r.mine;
+  var calc = '';
+  try {
+    var res = HBEngine.combine(r.expr, '');
+    var m = HBEngine.metrics(res.herbs, 10, 0);
+    if (m.count) calc = (kind === 'custom' ? '상용방 ' : '계산 ') + '<b>' + m.count + '종 · 1첩 ' + num(m.perChub) + 'g</b>' +
+      (res.unknown.length ? ' · 미등록 ' + esc(res.unknown.join(',')) : '');
+  } catch(e) {}
+  var fillAttr = kind === 'custom' ? 'data-fill-custom' : 'data-fill';
+  var editAttr = kind === 'custom' ? 'data-edit-custom' : 'data-edit';
+  var canEdit = kind === 'custom' || kind === 'rec';
+  return '<div class="rec' + (mine ? ' mine' : '') + '" data-rec="' + esc(r.id) + '" data-kind="' + kind + '">' +
+    '<div class="who"><span class="dot"></span>' + esc(r.who || '추천자 미기록') + ' 추천 비방</div>' +
+    '<h3>' + esc(r.name) + (r.sub ? ' <span class="bx">' + esc(r.sub) + '</span>' : '') + '</h3>' +
+    '<div class="expr">' + esc(kind === 'custom' ? (r.disp || herbLine(r.herbs)) : r.expr) + '</div>' +
+    (r.use ? '<div class="usebox"><b>사용법 · 복진·적응증</b>' + esc(r.use) + '</div>' : '') +
+    (r.cau ? '<div class="caubox"><b>주의사항</b>' + esc(r.cau) + '</div>' : '') +
+    (calc ? '<div class="calc">' + calc + '</div>' : '') +
+    '<div class="acts"><button class="ghost fill" ' + fillAttr + '="' + esc(r.id) + '">계산기에 넣기</button>' +
+    (canEdit ? '<button class="ghost" ' + editAttr + '="' + esc(r.id) + '">편집</button>' : '') + '</div>' +
+    '</div>';
+}
+
+function renderRecList(){
+  var host = $('#recList');
+  var mine = RECS.slice().sort(function(a,b){ return (b.updated||0) - (a.updated||0); });
+  var html = mine.map(function(r){ return recCard(r, 'rec'); }).join('');
+  host.innerHTML = html || '<div class="empty">아직 올린 추천 처방이 없습니다.<br>위 「＋ 추가」로 모임 조합을 올려 두면 여기에 모입니다.</div>';
+  REC_MAP = {};
+  mine.forEach(function(r){ REC_MAP[r.id] = r; });
+}
+var REC_MAP = {};
+
+function renderCustomList(){
+  var host = $('#customList');
+  if (!CUSTOM.length) {
+    host.innerHTML = '<div class="empty">아직 올린 상용방이 없습니다.<br>「+ 상용방 추가」에서 처방명·약어·약재 그램수를 넣어 두면 계산기와 처방 찾기에 바로 나옵니다.</div>';
+    return;
+  }
+  host.innerHTML = CUSTOM.slice().sort(function(a,b){ return (b.updated||0)-(a.updated||0); })
+    .map(function(f){ return recCard(customAsRec(f), 'custom'); }).join('');
+}
+
+/* 상용방·추천 폼 */
+function openFormulaForm(f){
+  var isNew = !f; f = f || {};
+  openSheet(isNew ? '상용방 추가' : '상용방 수정', '' +
+    '<label class="fld"><span>처방 이름 *</span><input class="inp" id="sName" value="' + esc(f.name||'') + '" placeholder="예: 하지비1"></label>' +
+    '<label class="fld"><span>약어·별칭 <em class="sub">쉼표로 구분</em></span><input class="inp" id="sAlias" value="' + esc((f.aliases||[]).join(', ')) + '" placeholder="예: 하지비, 하지1"></label>' +
+    '<label class="fld"><span>약재와 기준 그램수 *</span><textarea class="inp" id="sHerbs" rows="4" placeholder="예: 석고 24, 지모 12, 방기 16, 자감초 4">' + esc(herbText(f.herbs)) + '</textarea></label>' +
+    '<div class="hint">1첩 기준 그램수입니다. 기본 처방 551방과 같은 방식(중복 약재 MAX·배수 규칙)으로 계산됩니다.</div>' +
+    '<label class="fld"><span>추천자 (이름 또는 상호명)</span><input class="inp" id="sWho" value="' + esc(f.recommender||'') + '" placeholder="예: 가온자리한의원 동래점 / 박종익 원장"></label>' +
+    '<label class="fld"><span>사용법 (복진·적응증 등)</span><textarea class="inp" id="sUse" rows="3" placeholder="예: 흉협고만 · 복탄력 3 이하, 수독 동요에">' + esc(f.usage||'') + '</textarea></label>' +
+    '<label class="fld"><span>주의사항</span><textarea class="inp" id="sCau" rows="3" placeholder="예: 임신부는 상담 후 · 대황·망초가 들어 초기 설사 주의">' + esc(f.caution||'') + '</textarea></label>' +
+    '<div class="sheet-actions"><button class="primary" id="sSave">저장</button>' +
+    (isNew ? '' : '<button class="danger" id="sDel">삭제</button>') + '</div>',
+  function(){
+    $('#sSave').onclick = function(){
+      var name = $('#sName').value.trim();
+      var parsed = HBEngine.parseHerbList($('#sHerbs').value).add;
+      if (!name) { toast('처방 이름을 넣어 주세요'); return; }
+      if (!Object.keys(parsed).length) { toast('약재와 그램수를 넣어 주세요'); return; }
+      var obj = {
+        id: f.id || null, name: name,
+        aliases: $('#sAlias').value.split(/[,\s]+/).map(function(s){ return s.trim(); }).filter(Boolean),
+        herbs: parsed,
+        recommender: $('#sWho').value.trim(),
+        usage: $('#sUse').value.trim(),
+        caution: $('#sCau').value.trim(),
+        updated: Date.now()
+      };
+      saveCustom(obj); closeSheet(); toast('상용방에 저장했습니다');
+      if (state.tab === 'hab') showHabView('custom');
+    };
+    var del = $('#sDel');
+    if (del) del.onclick = function(){
+      if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = '한 번 더 누르면 삭제'; return; }
+      drop('ca.f.' + f.id); loadCustoms(); renderCustomList(); renderFind($('#findQ').value); renderRecList(); closeSheet(); toast('삭제했습니다');
+    };
+  });
+}
+
+function herbText(herbs){
+  if (!herbs) return '';
+  return Object.keys(herbs).map(function(h){ return h + ' ' + num(herbs[h]); }).join(', ');
+}
+
+function openRecForm(r){
+  var isNew = !r; r = r || {};
+  var expr = (r.expr || '').replace(/^@/, '');
+  openSheet(isNew ? '추천 처방 추가' : '추천 처방 수정', '' +
+    '<label class="fld"><span>이름 *</span><input class="inp" id="sName" value="' + esc(r.name||'') + '" placeholder="예: 하지비 조합"></label>' +
+    '<label class="fld"><span>처방 조합 *</span><textarea class="inp" id="sExpr" rows="2" placeholder="예: 백인2 방지2 포방기2">' + esc(expr) + '</textarea></label>' +
+    '<div class="preview" id="sPreview">처방 조합을 넣으면 계산 결과가 여기에 보입니다.</div>' +
+    '<label class="fld" style="margin-top:12px"><span>추천자 (이름 또는 상호명)</span><input class="inp" id="sWho" value="' + esc(r.who||r.recommender||'') + '" placeholder="예: 가온자리한의원 동래점 / 박종익 원장"></label>' +
+    '<label class="fld"><span>사용법 (복진·적응증 등)</span><textarea class="inp" id="sUse" rows="3">' + esc(r.use||r.usage||'') + '</textarea></label>' +
+    '<label class="fld"><span>주의사항</span><textarea class="inp" id="sCau" rows="3">' + esc(r.cau||r.caution||'') + '</textarea></label>' +
+    '<div class="sheet-actions"><button class="primary" id="sSave">저장</button>' +
+    (isNew ? '' : '<button class="danger" id="sDel">삭제</button>') + '</div>',
+  function(){
+    var prev = function(){
+      var t = $('#sExpr').value.trim();
+      if (!t) { $('#sPreview').textContent = '처방 조합을 넣으면 계산 결과가 여기에 보입니다.'; return; }
+      var res = HBEngine.combine(t.replace(/^@/,''), '');
+      var m = HBEngine.metrics(res.herbs, 10, 0);
+      $('#sPreview').innerHTML = m.count
+        ? '10일분 계산 · <b>' + m.count + '종 · 1첩 ' + num(m.perChub) + 'g · ' + num(m.chub) + '첩</b>' + (res.unknown.length ? '<br><span style="color:var(--seal)">미등록: ' + esc(res.unknown.join(', ')) + '</span>' : '')
+        : '<span style="color:var(--seal)">등록되지 않은 처방이 섞여 있습니다: ' + esc(res.unknown.join(', ')) + '</span>';
+    };
+    $('#sExpr').oninput = prev; prev();
+    $('#sSave').onclick = function(){
+      var name = $('#sName').value.trim(), ex = $('#sExpr').value.trim();
+      if (!name) { toast('이름을 넣어 주세요'); return; }
+      if (!ex) { toast('처방 조합을 넣어 주세요'); return; }
+      saveRec({ id:r.id||null, name:name, expr:ex, who:$('#sWho').value.trim(),
+                use:$('#sUse').value.trim(), cau:$('#sCau').value.trim(), updated:Date.now() });
+      closeSheet(); toast('추천 처방에 저장했습니다');
+      if (state.tab === 'hab') showHabView('rec');
+    };
+    var del = $('#sDel');
+    if (del) del.onclick = function(){
+      if (!del.dataset.armed) { del.dataset.armed='1'; del.textContent='한 번 더 누르면 삭제'; return; }
+      drop('ca.r.' + r.id); loadRecs(); renderRecList(); closeSheet(); toast('삭제했습니다');
+    };
+  });
+}
+
+/* ── 합방 탭 동작 ────────────────────────────────────────────────── */
+function showHabView(v){
+  state.habView = v;
+  $$('#habSub button').forEach(function(b){ b.classList.toggle('on', b.dataset.hv === v); });
+  ['calc','find','rec','custom'].forEach(function(k){ var el = $('#hv-'+k); if (el) el.hidden = (k !== v); });
+  if (v === 'find') renderFind($('#findQ').value);
+  if (v === 'rec') renderRecList();
+  if (v === 'custom') renderCustomList();
+}
+function initHAB(){
+  habReady = true;
+  loadCustoms(); loadRecs();
+  $('#hbEdition').textContent = HB.edition || '2026-12-09';
+  $('#fDays').value = sessGet('ca.days') || '10';
+  $('#fFormula').value = sessGet('ca.formula') || '';
+  $('#fHerbs').value = sessGet('ca.herbs') || '';
+  recalc();
+
+  $$('#habSub button').forEach(function(b){ b.onclick = function(){ showHabView(b.dataset.hv); }; });
+  ['#fFormula','#fHerbs','#fWeight','#fDays'].forEach(function(sel){
+    $(sel).addEventListener('input', function(){
+      recalc();
+      sess('ca.formula', $('#fFormula').value); sess('ca.herbs', $('#fHerbs').value);
+      if (sel === '#fDays') sess('ca.days', $('#fDays').value);
+    });
+  });
+  $('#btnAlias').onclick = openAliasSheet;
+  $('#btnClear').onclick = function(){
+    $('#fFormula').value = ''; $('#fHerbs').value = ''; $('#fWeight').value = '';
+    recalc(); toast('지웠습니다');
+  };
+  $('#btnCopy').onclick = function(){ copyRx(); };
+  $('#btnSaveRec').onclick = function(){
+    var t = $('#fFormula').value.trim();
+    if (!t) { toast('처방을 먼저 넣어 주세요'); return; }
+    openRecForm({ name:'', expr:t });
+  };
+  $('#findQ').addEventListener('input', function(){ renderFind(this.value); });
+  $('#findList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-add]'); if (!b) return;
+    var cur = $('#fFormula').value.trim();
+    $('#fFormula').value = (cur ? cur + ' ' : '') + b.dataset.add;
+    recalc(); showHabView('calc'); toast(b.dataset.add + ' 추가');
+  });
+  $('#addCustom').onclick = function(){ openFormulaForm(null); };
+  $('#addRec').onclick = function(){ openRecForm(null); };
+
+  $('#recList').addEventListener('click', function(e){
+    var t = e.target;
+    var fill = t.closest('[data-fill]'), edit = t.closest('[data-edit]'), card = t.closest('[data-rec]');
+    if (edit) { var r = REC_MAP[edit.dataset.edit]; if (r) openRecForm(r); return; }
+    if (fill) { var r2 = REC_MAP[fill.dataset.fill]; if (r2) fillFormula(r2.expr); return; }
+    if (card) { var r3 = REC_MAP[card.dataset.rec]; if (r3) fillFormula(r3.expr); }
+  });
+  $('#customList').addEventListener('click', function(e){
+    var fill = e.target.closest('[data-fill-custom]'), edit = e.target.closest('[data-edit-custom]');
+    if (fill) { fillFormula(fill.dataset.fillCustom); return; }
+    if (edit) { var f = CUSTOM.filter(function(x){ return x.id === edit.dataset.editCustom; })[0]; if (f) openFormulaForm(f); }
+  });
+  showHabView('calc');
+}
+
+function openAliasSheet(){
+  var rows = Object.keys(HB.aliases).filter(function(a){ return !HB.specials[a]; })
+    .sort(function(a,b){ return a.localeCompare(b,'ko'); }).map(function(a){
+    var r = HBEngine.resolve(a);
+    if (!r) return null;
+    if (r.name === a) return null;          // 처방명 자체와 같은 것은 약어가 아니다
+    return { a:a, name:r.name, n:Object.keys(r.herbs).length, g:HBEngine.sum(r.herbs) };
+  }).filter(Boolean);
+  var SP_LABEL = { '포방기':'방기황기+방기복령+목방기+방기지황', '방기제':'방기황기+방기복령+목방기+방기지황',
+                   '삼방기':'방기황기+방기복령+방기지황', '오방기':'포방기+거석복망' };
+  var sp = Object.keys(HB.specials).map(function(k){
+    var r = HBEngine.parseToken(k);
+    return { a:k, name:SP_LABEL[k] || '방기 합방', n:Object.keys(r.herbs).length, g:HBEngine.sum(r.herbs) };
+  });
+  var html = '<div class="hint" style="margin:0 0 10px">처방칸에 약어를 그대로 치면 아래 처방으로 계산됩니다. 뒤에 숫자를 붙이면 배수(예: <b>방지2</b> → 방기지황 2배)가 됩니다.</div>' +
+    '<ul class="list">' + rows.concat(sp).map(function(r){
+      return '<li><button data-fill="' + esc(r.a) + '"><span class="nm">' + esc(r.a) + ' <span class="cnt">→ ' + esc(r.name) + '</span></span>' +
+        '<span class="meta">' + r.n + '종 ' + num(r.g) + 'g</span><span class="plus">＋</span></button></li>';
+    }).join('') + '</ul>' +
+    '<div class="hint" style="margin-top:10px">탕·산·환 등 접미사는 붙여도 빼도 같은 처방으로 찾습니다.</div>';
+  openSheet('약어 사전', html, function(){
+    $('#shBody').onclick = function(e){
+      var b = e.target.closest('[data-fill]'); if (!b) return;
+      var cur = $('#fFormula').value.trim();
+      $('#fFormula').value = (cur ? cur + ' ' : '') + b.dataset.fill;
+      recalc(); closeSheet(); toast(b.dataset.fill + ' 넣었습니다');
+    };
+  });
+}
+
+function copyRx(){
+  if (!curResult || !Object.keys(curResult.r.herbs).length) { toast('계산할 처방이 없습니다'); return; }
+  var txt = HBEngine.copyText(curResult.r.herbs, curResult.m, {
+    formula: curResult.fText, adjust: curResult.hText, cc: 80
+  });
+  // 이 화면(아이폰)에서는 clipboard 가 막혀 있으므로, 글자를 그대로 보여 주고 길게 눌러 복사하게 한다.
+  openSheet('조제지', '<div class="hint" style="margin:0 0 8px">아래 글자를 길게 눌러 복사하거나, 「복사」를 눌러 보세요.</div>' +
+    '<textarea class="inp" id="rxText" rows="12" readonly style="font-size:14px;line-height:1.5;-webkit-user-select:text;user-select:text;white-space:pre"></textarea>' +
+    '<div class="sheet-actions"><button class="primary" id="rxCopy">복사</button><button class="ghost" id="rxClose">닫기</button></div>',
+    function(){
+      var ta = $('#rxText');
+      ta.value = txt;
+      ta.focus(); ta.setSelectionRange(0, txt.length);
+      $('#rxClose').onclick = closeSheet;
+      $('#rxCopy').onclick = function(){
+        // 이 화면에는 clipboard API 가 없거나 막혀 있다. 글자를 선택해 두고 옛 복사 명령을 시도한다.
+        ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+        toast(ok ? '복사했습니다' : '글자를 길게 눌러 복사해 주세요');
+      };
+    });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2. 동씨침
+   ══════════════════════════════════════════════════════════════════ */
+var DS = window.DS, dsReady = false;
+var DS_PT = {};
+
+function initDS(){
+  dsReady = true;
+  DS.points.forEach(function(p){ DS_PT[p.n] = p; });
+  $('#dsCntRec').textContent = DS.recipes.length;
+  $('#dsCntPt').textContent = DS.points.length;
+  $$('#dsSub button').forEach(function(b){
+    b.onclick = function(){
+      state.dsKind = b.dataset.dsk;
+      $$('#dsSub button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      renderDS();
+    };
+  });
+  $('#dsQ').addEventListener('input', function(){ renderDS(); });
+  $('#dsBody').addEventListener('click', function(e){
+    var pc = e.target.closest('[data-p]');
+    if (pc) { var p = DS_PT[pc.dataset.p]; if (p) openPoint(p); }
+  });
+  renderDS();
+}
+
+function renderDS(){
+  var q = ($('#dsQ').value || '').trim().replace(/\s/g,'').toLowerCase();
+  var host = $('#dsBody');
+  if (state.dsKind === 'pt') {
+    var pts = DS.points.filter(function(p){
+      if (!q) return true;
+      return (p.n + p.k + (p.h||'') + (p.ind||'') + (p.loc||'') + (p.tags ? p.tags.join('') : '')).replace(/\s/g,'').toLowerCase().indexOf(q) !== -1;
+    });
+    host.innerHTML = '<div class="hint">' + pts.length + '혈</div>' +
+      '<ul class="list">' + pts.map(function(p){
+        return '<li><button data-p="' + esc(p.n) + '">' +
+          '<span class="pt-no">' + esc(p.n) + '</span>' +
+          '<span class="pt-nm">' + esc(p.k) + '</span><span class="pt-h">' + esc(p.h||'') + '</span>' +
+          '<span class="pt-loc">' + esc(p.loc||'') + '</span></button></li>';
+      }).join('') + '</ul>';
+    return;
+  }
+  if (state.dsKind === 'gd') {
+    var g = DS.guide;
+    host.innerHTML = '<div class="ds-card"><div class="ds-note" style="margin-top:0">' + esc(g.intro) + '</div></div>' +
+      g.sections.map(function(s){
+        return '<div class="ds-card guide-sec"><h3>' + esc(s.t) + '</h3>' + s.body.map(function(b){ return '<div>' + esc(b) + '</div>'; }).join('') + '</div>';
+      }).join('') +
+      '<div class="ds-src">' + esc(g.safety) + '</div>';
+    return;
+  }
+  var recs = DS.recipes.filter(function(r){
+    if (!q) return true;
+    var hay = (r.name + r.method + r.cau + (r.src||'') + (r.alt||[]).map(function(a){ return a.join(''); }).join('')).replace(/\s/g,'').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  host.innerHTML = '<div class="hint">' + recs.length + '방</div>' + recs.map(function(r){
+    var g = DS.groups[r.g] || { label:r.g };
+    var alts = (r.alt||[]).map(function(combo, i){
+      return '<li><span class="rk">' + (i===0?'1순위':(i+1)+'순위') + '</span>' + combo.map(function(ref){
+        var m = ref.match(/^([0-9A-Z.]+)\s+(.*)$/);
+        if (m && DS_PT[m[1]]) return '<button class="pchip" data-p="' + esc(m[1]) + '">' + esc(ref) + '</button>';
+        return '<span class="pchip plain">' + esc(ref) + '</span>';
+      }).join('') + '</li>';
+    }).join('');
+    return '<div class="ds-card"><h3>' + esc(r.name) + ' <span class="g">' + esc(g.label) + '</span></h3>' +
+      '<ul class="alts">' + alts + '</ul>' +
+      (r.method ? '<div class="ds-note"><b>자침·유침</b>' + esc(r.method) + '</div>' : '') +
+      (r.cau ? '<div class="ds-note"><b>주의·응용</b>' + esc(r.cau) + '</div>' : '') +
+      '<div class="ds-src">출전: ' + esc(r.src||'') + '</div></div>';
+  }).join('');
+}
+
+function openPoint(p){
+  var related = DS.recipes.filter(function(r){ return (r.alt||[]).some(function(c){ return c.some(function(ref){ return ref.split(' ')[0] === p.n; }); }); });
+  openSheet(p.n + ' ' + p.k, '' +
+    '<dl class="kv"><dt>한자 · 부위</dt><dd>' + esc(p.h||'') + ' · ' + esc((DS.partLabels && DS.partLabels[p.part]) || p.part) + '</dd></dl>' +
+    '<dl class="kv"><dt>취혈</dt><dd>' + esc(p.loc||'') + '</dd></dl>' +
+    '<dl class="kv"><dt>자침 (깊이·방향)</dt><dd>' + esc(p.depth||'') + '</dd></dl>' +
+    (p.ana ? '<dl class="kv"><dt>해부 · 신경</dt><dd>' + esc(p.ana) + '</dd></dl>' : '') +
+    '<dl class="kv"><dt>주치</dt><dd>' + esc(p.ind||'') + '</dd></dl>' +
+    (p.cau ? '<dl class="kv"><dt>주의 (금기)</dt><dd style="color:var(--seal)">' + esc(p.cau) + '</dd></dl>' : '') +
+    (p.tags && p.tags.length ? '<div class="pick">' + p.tags.map(function(t){ return '<span class="pchip plain">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+    (related.length ? '<div style="margin-top:14px"><div class="hint" style="margin:0 0 5px">이 혈을 쓰는 처방 ' + related.length + '방</div>' +
+      related.map(function(r){ return '<div class="ds-card" style="margin:0 0 6px;padding:9px 11px"><b style="font-size:13.5px">' + esc(r.name) + '</b><div class="hint" style="margin:2px 0 0">' + esc((r.alt[0]||[]).join(' · ')) + '</div></div>'; }).join('') + '</div>' : '') +
+    '<div class="ds-src">' + esc(DS.edition) + '</div>');
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3. 증상 설명
+   ══════════════════════════════════════════════════════════════════ */
+var DI = window.DI, diReady = false, diPage = 1;
+var DI_CAT = {};
+function initDI(){
+  diReady = true;
+  DI.categories.forEach(function(c){ DI_CAT[c.id] = c; });
+  $('#diCats').innerHTML = ['전체'].concat(DI.categories.map(function(c){ return c.id; })).map(function(id){
+    var label = id === '전체' ? '전체' : (DI_CAT[id] ? DI_CAT[id].name.split(' ')[0] : id);
+    return '<button data-cat="' + esc(id) + '"' + (id === state.diCat ? ' class="on"' : '') + '>' + esc(label) + '</button>';
+  }).join('');
+  $('#diCats').addEventListener('click', function(e){
+    var b = e.target.closest('[data-cat]'); if (!b) return;
+    state.diCat = b.dataset.cat;
+    $$('#diCats button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderDI();
+  });
+  $('#diQ').addEventListener('input', function(){ renderDI(); });
+  $('#diList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-page]'); if (b) openViewer(parseInt(b.dataset.page,10));
+  });
+  $('#vClose').onclick = function(){ $('#viewer').hidden = true; };
+  $('#vPrev').onclick = function(){ openViewer(diPage - 1); };
+  $('#vNext').onclick = function(){ openViewer(diPage + 1); };
+  $('#vZoom').onclick = function(){
+    var st = $('#vStage'); var on = st.classList.toggle('zoom');
+    $('#vZoom').textContent = on ? '맞춤' : '확대';
+    st.scrollTop = 0; st.scrollLeft = 0;
+  };
+  $('#vJump').addEventListener('change', function(){ var p = parseInt(this.value,10); if (p) openViewer(p); });
+  renderDI();
+}
+function renderDI(){
+  var q = ($('#diQ').value || '').trim().replace(/\s/g,'');
+  var rows = DI.sections.filter(function(s){
+    if (state.diCat !== '전체' && s.cat !== state.diCat) return false;
+    if (!q) return true;
+    return (s.name + s.sum).replace(/\s/g,'').indexOf(q) !== -1;
+  });
+  $('#diHint').textContent = rows.length + '항목 · 항목을 누르면 원문 쪽이 열립니다';
+  $('#diList').innerHTML = rows.map(function(s){
+    var c = DI_CAT[s.cat];
+    return '<li><button data-page="' + s.from + '"><div class="t"><span class="n">' + s.no + '</span>' +
+      '<span class="nm">' + esc(s.name) + '</span><span class="pg">' + s.from + (s.to > s.from ? '–' + s.to : '') + '쪽</span></div>' +
+      (s.sum ? '<div class="sm">' + esc(s.sum) + '</div>' : '') + '</button></li>';
+  }).join('');
+}
+function openViewer(p){
+  p = Math.max(1, Math.min(DI.total, p || 1));
+  diPage = p;
+  var per = DI.perSheet, cols = DI.cols, rows = DI.rows;
+  var sheet = Math.floor((p - 1) / per) + 1;
+  var idx = (p - 1) % per, col = idx % cols, row = Math.floor(idx / cols);
+  var page = $('#vPage');
+  page.style.backgroundImage = 'url("sheets/s' + (sheet < 10 ? '0' : '') + sheet + '.webp")';
+  // 배경을 확대(400%×300%)했을 때, 칸 하나가 차지하는 비율만큼 양수로 밀면 그 칸이 보인다
+  page.style.backgroundPosition = (col * 100 / (cols - 1)) + '% ' + (row * 100 / (rows - 1)) + '%';
+  var sec = DI.sections.filter(function(s){ return p >= s.from && p <= s.to; })[0];
+  $('#vTitle').textContent = sec ? sec.name : (p <= 5 ? '표지 · 목차' : '');
+  $('#vCap').innerHTML = sec && sec.sum ? '<b>핵심</b>' + esc(sec.sum) : '';
+  $('#vMeta').textContent = (sec && DI_CAT[sec.cat] ? DI_CAT[sec.cat].name : '질환 인포메이션') + ' · ' + p + '쪽';
+  $('#vNo').textContent = p + ' / ' + DI.total;
+  $('#vJump').value = p;
+  $('#vPrev').disabled = p <= 1; $('#vNext').disabled = p >= DI.total;
+  $('#viewer').hidden = false;
+  var stage = $('#vStage');
+  if (stage.classList.contains('zoom')) stage.scrollTop = 0, stage.scrollLeft = 0;
+  // 이웃 쪽 미리 읽기
+  [sheet + 1, sheet - 1].forEach(function(n){
+    if (n >= 1 && n <= Math.ceil(DI.total / per)) { var im = new Image(); im.src = 'sheets/s' + (n < 10 ? '0' : '') + n + '.webp'; }
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4. 자가 체크
+   ══════════════════════════════════════════════════════════════════ */
+var SC = window.SC, scReady = false, scCurrent = null;
+var SC_CAT = {};
+function scStore(id){
+  try { return JSON.parse(sessionStorage.getItem('cs.' + id) || '{}'); } catch(e) { return {}; }
+}
+function scSave(id, st){ try { sessionStorage.setItem('cs.' + id, JSON.stringify(st)); } catch(e) {} }
+
+/* ── 환자 전달용 복사 ──────────────────────────────────────────── */
+var PATIENT_URL = 'https://check.gaonnarae.com/';
+
+function copyFallback(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    if (ta.setSelectionRange) { try { ta.setSelectionRange(0, text.length); } catch(e) {} }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e) { return false; }
+}
+function copyText(text){
+  return new Promise(function(resolve){
+    var settle = function(ok){ resolve(!!ok); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ settle(true); }, function(){ settle(copyFallback(text)); });
+    } else {
+      settle(copyFallback(text));
+    }
+  });
+}
+function showCopySheet(title, text){
+  openSheet(title, '<p class="hint" style="margin:0 0 8px">아래 글자를 길게 눌러 복사하거나, 「복사」를 눌러 보세요.</p>' +
+    '<textarea class="inp" id="cpText" rows="12" readonly style="font-size:13px;line-height:1.55;-webkit-user-select:text;user-select:text"></textarea>' +
+    '<div class="sheet-actions"><button class="primary" id="cpBtn">복사</button><button class="ghost" id="cpClose">닫기</button></div>',
+    function(){
+      var ta = $('#cpText');
+      if (!ta) return;
+      ta.value = text;
+      ta.focus(); ta.setSelectionRange(0, text.length);
+      $('#cpClose').onclick = closeSheet;
+      $('#cpBtn').onclick = function(){
+        ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+        toast(ok ? '복사했습니다' : '글자를 길게 눌러 복사해 주세요');
+      };
+    });
+}
+
+function flashCopied(btn){
+  if (!btn) return;
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.classList.add('ok');
+  btn.textContent = '✓ 복사됨';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(function(){
+    btn.classList.remove('ok');
+    btn.textContent = btn.dataset.label;
+  }, 1600);
+}
+function todayKR(){
+  var d = new Date();
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+}
+function tidy(text){ return text.join('\n').replace(/\n{3,}/g, '\n\n').trim(); }
+function stripNo(s){ return String(s == null ? '' : s).replace(/^\s*\d+\s*[.)]\s*/, ''); }
+
+function scTitle(f){
+  var base = (f.name || '').trim();
+  return /자가\s*진단|자가\s*체크/.test(base) ? base : base + ' 자가체크';
+}
+
+function scChecklistText(f){
+  var L = [scTitle(f)];
+  if (f.question && f.question !== f.name) L.push(f.question);
+  if (f.intro) { L.push(''); L.push(f.intro); }
+  L.push('');
+  var n = 0;
+  if (f.mode === 'steps') {
+    (f.steps || []).forEach(function(s){
+      n++;
+      L.push(n + '. [ ] ' + s.title);
+      if (s.text) L.push('    ' + s.text);
+    });
+  } else if (f.mode === 'guide') {
+    (f.guideCards || []).forEach(function(c){
+      n++;
+      L.push(n + '. ' + c.title);
+      (c.items || []).forEach(function(x){ L.push('    · ' + x); });
+    });
+  } else {
+    (f.groups || []).forEach(function(g){
+      var gl = stripNo(g.label);
+      if (gl) L.push(gl);
+      if (f.mode === 'score' && f.scoreOptions) {
+        L.push('    (증상 정도: ' + f.scoreOptions.map(function(o){ return o.label; }).join(' / ') + ')');
+      }
+      (g.items || []).forEach(function(it){
+        n++;
+        L.push(n + '. [ ] ' + ((typeof it === 'string') ? it : it.text));
+      });
+      L.push('');
+    });
+    if (f.mode === 'score' && f.scoreLast) {
+      n++;
+      L.push(n + '. [ ] ' + f.scoreLast.label);
+      L.push('    ' + f.scoreLast.options.map(function(o){ return o.label; }).join(' / '));
+    }
+    if (f.yesno && f.yesno.length) {
+      f.yesno.forEach(function(y){
+        n++;
+        L.push(n + '. ' + stripNo(y.label));
+        L.push('    [ ] 예    [ ] 아니오');
+      });
+    }
+  }
+  return tidy(L);
+}
+
+function scResultText(f, st){
+  st = st || {};
+  var checks = st.checks || {}, yes = st.yes || {}, scores = st.scores || {}, steps = st.steps || {};
+  var L = [scTitle(f) + ' 결과 (' + todayKR() + ')'];
+  if (f.question && f.question !== f.name) L.push(f.question);
+  L.push('');
+  var n = 0;
+  if (f.mode === 'steps') {
+    (f.steps || []).forEach(function(s, i){
+      n++;
+      L.push(n + '. ' + (steps[i] ? '☑ ' : '☐ ') + s.title);
+    });
+  } else if (f.mode === 'guide') {
+    (f.guideCards || []).forEach(function(c){ n++; L.push(n + '. ' + c.title); });
+  } else {
+    (f.groups || []).forEach(function(g, gi){
+      var gl = stripNo(g.label);
+      if (gl) L.push(gl);
+      (g.items || []).forEach(function(it, ii){
+        n++;
+        var text = (typeof it === 'string') ? it : it.text;
+        var id = itemId(gi, ii);
+        if (f.mode === 'score') {
+          var v = scores[id];
+          if (v === undefined || v === null || v === '') {
+            L.push(n + '. ' + text + ' — 미선택');
+          } else {
+            var opts = (it && it.pts)
+              ? f.scoreOptions.map(function(o, k){ return { label:o.label, v:it.pts[k] }; })
+              : f.scoreOptions;
+            var hit = opts.filter(function(o){ return Number(o.v) === Number(v); })[0];
+            L.push(n + '. ' + text + ' — ' + Number(v) + '점' + (hit ? '(' + hit.label + ')' : ''));
+          }
+        } else {
+          L.push(n + '. ' + (checks[id] ? '☑ ' : '☐ ') + text);
+        }
+      });
+      L.push('');
+    });
+    if (f.mode === 'score' && f.scoreLast) {
+      n++;
+      var lv = scores['last'];
+      var lopt = (lv === undefined || lv === null || lv === '') ? null
+        : f.scoreLast.options.filter(function(o){ return Number(o.v) === Number(lv); })[0];
+      L.push(n + '. ' + f.scoreLast.label + ' — ' + (lopt ? lopt.label : '미선택'));
+      L.push('');
+    }
+    if (f.yesno && f.yesno.length) {
+      f.yesno.forEach(function(y){
+        n++;
+        var a = yes[y.id];
+        L.push(n + '. ' + stripNo(y.label));
+        L.push('    ' + (a === '예' ? '☑ 예' : '☐ 예') + '    ' + (a === '아니요' ? '☑ 아니요' : '☐ 아니요') + (a ? '' : '  (미응답)'));
+      });
+      L.push('');
+    }
+  }
+  var r = evaluate(f, st);
+  if (f.mode === 'guide' && f.verdict) L.push('판정 기준: ' + f.verdict);
+  else L.push('판정: ' + r.line + (r.sub ? ' — ' + r.sub : ''));
+  if (f.rule && f.rule.note) L.push('기준: ' + f.rule.note);
+  L.push('');
+  L.push('※ 참고용 자가체크입니다. 진료 전에 미리 확인해 오시면 상담이 더 정확하고 빠릅니다.');
+  L.push('가온자리한의원 · ' + PATIENT_URL);
+  return tidy(L);
+}
+
+function initSC(){
+  scReady = true;
+  SC.categories.forEach(function(c){ SC_CAT[c.key] = c; });
+  $('#scCats').innerHTML = ['전체'].concat(SC.categories.map(function(c){ return c.key; })).map(function(k){
+    return '<button data-scat="' + esc(k) + '"' + (k === state.scCat ? ' class="on"' : '') + '>' + esc(k) + '</button>';
+  }).join('');
+  $('#scCats').addEventListener('click', function(e){
+    var b = e.target.closest('[data-scat]'); if (!b) return;
+    state.scCat = b.dataset.scat;
+    $$('#scCats button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderSCList();
+  });
+  $('#scQ').addEventListener('input', renderSCList);
+  $('#scList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-form]'); if (b) openForm(b.dataset.form);
+  });
+  $('#scDetail').addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if (!b || !scCurrent) return;
+    var f = scCurrent, kind = b.dataset.copy;
+    var text = kind === 'list' ? scChecklistText(f)
+             : kind === 'result' ? scResultText(f, scStore(f.id))
+             : PATIENT_URL;
+    copyText(text).then(function(ok){
+      if (ok) {
+        flashCopied(b);
+        toast(kind === 'link' ? '환자용 링크를 복사했습니다'
+            : kind === 'result' ? '체크 결과를 복사했습니다' : '체크리스트를 복사했습니다');
+      } else {
+        showCopySheet(kind === 'link' ? '환자용 링크' : kind === 'result' ? '체크 결과' : '체크리스트', text);
+      }
+    });
+  });
+  renderSCList();
+  /* 본문을 읽으려 스크롤할 때는 플로팅 결괴 바를 치워 본문을 가리지 않게 한다 */
+  var lastY = 0;
+  window.addEventListener('scroll', function(){
+    var host2 = $('#scDetail');
+    if (!host2 || host2.hidden) return;
+    var bar = $('.sc-result', host2);
+    if (!bar) return;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (y > lastY + 10) bar.classList.add('peek');
+    else if (y < lastY - 10) bar.classList.remove('peek');
+    lastY = y;
+  }, { passive: true });
+}
+
+function renderSCList(){
+  var q = ($('#scQ').value || '').trim().replace(/\s/g,'');
+  var forms = SC.forms.filter(function(f){
+    if (state.scCat !== '전체' && f.category !== state.scCat) return false;
+    if (!q) return true;
+    var hay = (f.name + f.question + (f.keywords||[]).join('') + (f.groups||[]).map(function(g){ return g.label + g.items.join(''); }).join('')).replace(/\s/g,'');
+    return hay.indexOf(q) !== -1;
+  });
+  $('#scList').innerHTML = forms.map(function(f){
+    var n = (f.groups||[]).reduce(function(a,g){ return a + g.items.length; }, 0);
+    var tag = f.mode==='score'?'점수':f.mode==='steps'?'단계':f.mode==='guide'?'안내':'체크';
+    return '<button class="sc-card" data-form="' + esc(f.id) + '"><span class="no">' + f.no + '</span>' +
+      '<span class="nm">' + esc(f.name) + '</span>' +
+      '<span class="ct ' + (f.mode==='score'?'mixed':'') + '">' + (n ? n + '문항 · ' : '') + tag + '</span></button>';
+  }).join('') || '<div class="empty">해당 검진표가 없습니다.</div>';
+}
+
+function itemId(gi, ii){ return 'g' + gi + 'i' + ii; }
+
+function evaluate(f, st){
+  var checks = st.checks || {}, yes = st.yes || {}, scores = st.scores || {};
+  var gcount = function(gi){ return ((f.groups && f.groups[gi]) ? f.groups[gi].items : []).filter(function(_, ii){ return checks[itemId(gi,ii)]; }).length; };
+  var total = (f.groups || []).reduce(function(n, g, gi){ return n + gcount(gi); }, 0);
+  var r = f.rule || { kind:'guide' };
+
+  if (f.mode === 'score') {
+    var sum = 0;
+    (f.groups||[]).forEach(function(g, gi){ g.items.forEach(function(it, ii){ sum += Number(scores[itemId(gi,ii)] || 0); }); });
+    if (f.scoreLast) sum += Number(scores['last'] || 0);
+    var metS = sum >= (r.min || 0);
+    return { state: metS ? 'warn' : 'ok', primary: sum, kind:'score',
+      line: metS ? '원장님 상담 권장' : '정상 범위',
+      sub: '합계 ' + sum + '점' + (r.min ? ' · 기준 ' + r.min + '점 이상' : '') };
+  }
+  if (f.mode === 'steps') {
+    var totalSteps = (f.steps||[]).length;
+    var done = Object.keys(st.steps || {}).filter(function(k){ return st.steps[k]; }).length;
+    return { state:'info', primary:done, kind:'steps',
+      line: done === totalSteps ? '자가진단 ' + totalSteps + '단계 확인 완료' : done + ' / ' + totalSteps + '단계 확인',
+      sub: done === totalSteps ? '이상이 느껴지는 부분이 있으면 원장님께 상담하세요' : '단계를 하나씩 확인해 보세요' };
+  }
+  if (f.mode === 'guide') {
+    return { state:'info', primary:0, kind:'guide', line:'확인용 안내', sub:'원문 판정 문구는 위에 그대로 적어 두었습니다' };
+  }
+  if (r.kind === 'count') {
+    var met = total >= r.min;
+    return { state: met?'warn':'ok', primary: total, kind:'count',
+      line: met ? '원장님 상담 권장' : '정상 범위',
+      sub: '체크 ' + total + '개' + (r.min > 1 ? ' · 기준 ' + r.min + '개 이상' : ' · 기준 1개 이상'), ruleLabel: r.note };
+  }
+  if (r.kind === 'countYesno') {
+    var yesMet = (r.anyYes||[]).some(function(k){ return yes[k] === '예'; });
+    var met2 = gcount(r.group) >= r.min && yesMet;
+    return { state: met2?'warn':'ok', primary: gcount(r.group), kind:'count',
+      line: met2 ? '원장님 상담 권장' : '정상 범위',
+      sub: '문항 ' + gcount(r.group) + '개 / 기준 ' + r.min + '개 이상' + (yesMet ? ' · 문진 ‘예’ 있음' : '') };
+  }
+  if (r.kind === 'groupYesno') {
+    var gs = r.groups.map(function(x){ return { min:x.min, got:gcount(x.g) }; });
+    var gsMet = gs.every(function(x){ return x.got >= x.min; });
+    var allYes = (r.allYes||[]).every(function(k){ return yes[k] === '예'; });
+    var met3 = gsMet && allYes;
+    return { state: met3?'warn':'ok', primary: gs.reduce(function(n,x){ return n + x.got; }, 0), kind:'count',
+      line: met3 ? '원장님 상담 권장' : '정상 범위',
+      sub: gs.map(function(x,i){ return (i+1) + '번 ' + x.got + '/' + x.min; }).join(' · ') + ' · 4·5번 ' + (allYes ? '예' : '미충족') };
+  }
+  if (r.kind === 'twoGroup') {
+    var major = gcount(r.majorG), minor = gcount(r.minorG);
+    var met4 = major >= r.majorMin && minor >= r.minorMin;
+    return { state: met4?'warn':'ok', primary: major + minor, kind:'count',
+      line: met4 ? '원장님 상담 권장' : '정상 범위',
+      sub: '주요 ' + major + '개(' + r.majorMin + '개 이상) · 보조 ' + minor + '개(' + r.minorMin + '개 이상)' };
+  }
+  return { state:'info', line:'', sub:'' };
+}
+
+function stampText(s){ return s === 'warn' ? '상담<br>권장' : (s === 'ok' ? '정상<br>범위' : '안내'); }
+
+function openForm(id){
+  scCurrent = SC.forms.filter(function(f){ return f.id === id; })[0];
+  $('#scListWrap').hidden = true;
+  $('#scDetail').hidden = false;
+  document.body.dataset.sc = '1';
+  renderSCDetail();
+  window.scrollTo({ top: 0 });
+}
+function closeForm(){
+  scCurrent = null;
+  document.body.dataset.sc = '';
+  $('#scDetail').hidden = true;
+  $('#scListWrap').hidden = false;
+  window.scrollTo({ top: 0 });
+}
+
+function renderSCDetail(){
+  var f = scCurrent; if (!f) return;
+  var st = scStore(f.id);
+  st.checks = st.checks || {}; st.yes = st.yes || {}; st.scores = st.scores || {}; st.steps = st.steps || {};
+  var color = (SC_CAT[f.category] || {}).color || 'var(--jade)';
+  var html = '';
+  html += '<button class="back" id="scBack">‹ 목록</button>';
+  html += '<div class="sc-head"><div class="sc-kick"><span style="color:' + esc(color) + '">●</span><span>' + esc(f.category) + '</span><span>·</span><span>원문 ' + f.page + '쪽</span><span>·</span><span>' +
+    (f.mode==='score'?'점수 합산':f.mode==='steps'?'단계 확인':f.mode==='guide'?'비교 안내':'체크') + '</span></div>' +
+    '<h2>' + esc(f.name) + '</h2><div class="sc-q">' + esc(f.question||'') + '</div></div>';
+  var copyBar = '<div class="copybar">' +
+    '<button type="button" data-copy="list">📋 체크리스트 복사</button>' +
+    '<button type="button" data-copy="result">📋 체크 결과 복사</button>' +
+    '<button type="button" data-copy="link">🔗 환자용 링크 복사</button>' +
+    '</div>';
+  html += copyBar;
+  if (f.intro) html += '<div class="sc-intro">' + esc(f.intro) + '</div>';
+  if (f.itemLabel || f.uiHint) html += '<div class="hint" style="margin-top:8px">' + esc(f.itemLabel || f.uiHint) + '</div>';
+
+  if (f.mode === 'steps') {
+    html += (f.steps||[]).map(function(s, i){
+      return '<div class="step" data-step="' + i + '" data-done="' + (st.steps[i]?1:0) + '"><div class="sb">' + esc(s.label) + '</div>' +
+        '<div class="sc"><div class="h">' + esc(s.title) + '</div>' + (s.text ? '<div class="b">' + esc(s.text) + '</div>' : '') + '</div></div>';
+    }).join('');
+  } else if (f.mode === 'guide') {
+    html += (f.guideCards||[]).map(function(c, i){
+      return '<div class="gcard" data-g="' + i + '" aria-expanded="false"><button><span>' + esc(c.title) + '</span><span>›</span></button>' +
+        '<div class="gbody"><ul>' + c.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
+    }).join('');
+  } else if (f.mode === 'score') {
+    html += f.groups.map(function(g, gi){
+      var inner = '<div class="grp"><h3>' + esc(g.label) + '</h3>';
+      g.items.forEach(function(it, ii){
+        var id2 = itemId(gi, ii);
+        var text = (typeof it === 'string') ? it : it.text;
+        var opts = (it && it.pts) ? f.scoreOptions.map(function(o, k){ return { label:o.label, v:it.pts[k] }; }) : f.scoreOptions;
+        var cur = st.scores[id2];
+        inner += '<div class="srow"><div class="st">' + esc(text) + '</div><div class="pick">' +
+          opts.map(function(o){ return '<button data-score="' + id2 + '" data-v="' + o.v + '" aria-pressed="' + (Number(cur) === Number(o.v)) + '">' + esc(o.label) + ' · ' + o.v + '</button>'; }).join('') +
+          '</div></div>';
+      });
+      return inner + '</div>';
+    }).join('');
+    if (f.scoreLast) {
+      var curL = st.scores['last'];
+      html += '<div class="grp"><h3>마지막 문항 · ' + esc(f.scoreLast.label) + '</h3><div class="pick">' +
+        f.scoreLast.options.map(function(o){ return '<button data-score="last" data-v="' + o.v + '" aria-pressed="' + (Number(curL) === Number(o.v)) + '">' + esc(o.label) + '</button>'; }).join('') +
+        '</div></div>';
+    }
+  } else {
+    html += f.groups.map(function(g, gi){
+      var inner = '<div class="grp"><h3>' + esc(g.label) + '</h3>';
+      g.items.forEach(function(txt, ii){
+        var id2 = itemId(gi, ii);
+        inner += '<label class="item"><input type="checkbox" data-chk="' + id2 + '" ' + (st.checks[id2] ? 'checked' : '') + '>' +
+          '<span class="box"></span><span class="txt">' + esc(txt) + '</span></label>';
+      });
+      return inner + '</div>';
+    }).join('');
+    if (f.yesno) {
+      html += '<div class="grp"><h3>문진</h3>' + f.yesno.map(function(y){
+        return '<div class="srow"><div class="st">' + esc(y.label) + '</div><div class="pick">' +
+          ['예','아니요'].map(function(v){ return '<button data-yes="' + y.id + '" data-v="' + v + '" aria-pressed="' + (st.yes[y.id] === v) + '">' + v + '</button>'; }).join('') +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+  }
+
+  if (f.reference) {
+    html += '<div class="grp"><h3>' + esc(f.reference.title) + '</h3><div class="gcard" aria-expanded="true"><div class="gbody" style="display:block;padding-top:8px"><ul>' +
+      f.reference.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></div>';
+  }
+  if (f.diagram) {
+    html += '<div class="grp"><h3>도해 · ' + esc(f.diagram.title) + '</h3><div class="gcard" aria-expanded="true"><div class="gbody" style="display:block;padding-top:8px"><ul>' +
+      f.diagram.notes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></div>';
+  }
+
+  var r = evaluate(f, st);
+  html += '<div class="verdict"><b>원문 판정 기준</b>' + esc(f.verdict||'') + '</div>';
+  if (f.rule && f.rule.note && f.mode !== 'guide') html += '<div class="note">※ ' + esc(f.rule.note) + '</div>';
+
+  html += '<div class="sc-result"><div class="stamp" data-state="' + (r.state === 'info' ? '' : r.state) + '">' + stampText(r.state) + '</div>' +
+    '<div style="min-width:0"><div class="resline" data-state="' + (r.state === 'info' ? '' : r.state) + '">' + esc(r.line) + '</div>' +
+    '<div class="resub">' + esc(r.sub || '') + '</div></div></div>';
+  html += copyBar;
+  html += '<div class="sc-actions"><button class="ghost" id="scReset">이 검진표 초기화</button><button class="ghost" id="scBack2">다른 검진표</button></div>';
+
+  var host = $('#scDetail');
+  host.innerHTML = html;
+
+  $('#scBack').onclick = closeForm;
+  $('#scBack2').onclick = closeForm;
+  $('#scReset').onclick = function(){
+    try { sessionStorage.removeItem('cs.' + f.id); } catch(e) {}
+    renderSCDetail(); toast('초기화했습니다');
+  };
+  $$('input[data-chk]', host).forEach(function(inp){
+    inp.onchange = function(){ st.checks[inp.dataset.chk] = inp.checked; scSave(f.id, st); refreshSC(r, f, st); };
+  });
+  $$('[data-yes]', host).forEach(function(b){
+    b.onclick = function(){
+      st.yes[b.dataset.yes] = b.dataset.v; scSave(f.id, st);
+      $$('[data-yes="' + b.dataset.yes + '"]', host).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      refreshSC(r, f, st);
+    };
+  });
+  $$('[data-score]', host).forEach(function(b){
+    b.onclick = function(){
+      st.scores[b.dataset.score] = Number(b.dataset.v); scSave(f.id, st);
+      $$('[data-score="' + b.dataset.score + '"]', host).forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      refreshSC(r, f, st);
+    };
+  });
+  $$('.step', host).forEach(function(s){
+    s.onclick = function(){
+      var i = s.dataset.step; st.steps[i] = !st.steps[i]; scSave(f.id, st);
+      s.dataset.done = st.steps[i] ? 1 : 0; refreshSC(r, f, st);
+    };
+  });
+  $$('.gcard > button', host).forEach(function(b){
+    b.onclick = function(){ var c = b.parentElement; c.setAttribute('aria-expanded', String(c.getAttribute('aria-expanded') !== 'true')); };
+  });
+  function refreshSC(rr, ff, ss){
+    var r2 = evaluate(ff, ss);
+    var s = $('.sc-result .stamp'), l = $('.sc-result .resline'), sub = $('.sc-result .resub');
+    if (!s) return;
+    var barEl = $('.sc-result', host);
+    if (barEl) barEl.classList.remove('peek');
+    s.dataset.state = r2.state === 'info' ? '' : r2.state; s.innerHTML = stampText(r2.state);
+    l.dataset.state = r2.state === 'info' ? '' : r2.state; l.textContent = r2.line;
+    sub.textContent = r2.sub || '';
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   시트
+   ══════════════════════════════════════════════════════════════════ */
+function openSheet(title, html, after){
+  $('#shTitle').textContent = title;
+  $('#shBody').innerHTML = html;
+  $('#sheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (after) after();
+}
+function closeSheet(){
+  $('#sheet').hidden = true;
+  document.body.style.overflow = '';
+}
+
+/* ── 홈 화면에 추가 안내 ──────────────────────────────────────── */
+function openInstallSheet(){
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isKakao = /KAKAOTALK/i.test(ua);
+  var head = isKakao
+    ? '<div class="hint">지금은 카카오톡 안에서 열렸습니다. 오른쪽 위 <b>⋯</b> → <b>다른 브라우저로 열기</b>(Safari·Chrome)로 먼저 열어 주세요.</div>'
+    : '';
+  var body = isIOS
+    ? head + '<ol class="inst"><li>Safari 아래쪽 <b>공유</b> 버튼(□↑)을 누릅니다.</li><li>목록에서 <b>홈 화면에 추가</b>를 고릅니다.</li><li>오른쪽 위 <b>추가</b>를 누르면 바탕화면에 아이콘이 생깁니다.</li></ol>'
+    : head + '<ol class="inst"><li>Chrome 오른쪽 위 <b>⋮</b> 메뉴를 엽니다.</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 고릅니다.</li><li><b>추가</b>를 누르면 바탕화면에 아이콘이 생깁니다.</li></ol>';
+  openSheet('홈 화면에 추가', body);
+}
+document.addEventListener('click', function(e){
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+
+/* ── 시작 ─────────────────────────────────────────────────────────── */
+var t0 = sessGet('ca.tab') || 'hab';
+showTab(['hab','ds','di','sc'].indexOf(t0) !== -1 ? t0 : 'hab');
+})();
+</script>
+</body>
+</html>
