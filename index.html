@@ -405,10 +405,40 @@ body[data-sc] #toast{bottom:calc(152px + env(safe-area-inset-bottom))}
 
 .foot{margin:14px 0 0;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .foot a{border-bottom:1px solid var(--jade-line);padding-bottom:1px}
+.foot a.tang{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:1px solid var(--jade-line);border-radius:999px;
+  background:var(--jade-soft);color:var(--jade-2);font-weight:600;text-decoration:none}
+.foot a.tang:active{background:var(--jade);border-color:var(--jade);color:#fff}
 ol.inst{margin:2px 0 0;padding-left:19px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
 ol.inst li{margin:0 0 5px}
 ol.inst b{color:var(--ink)}
 .sheet-body p.hint{margin:0 0 10px}
+
+/* ── 조제지 인쇄 (A4 세로 1장) ──────────────────────────────────────
+   화면에서는 #rxSheet 를 감춰 두고, 인쇄할 때만 이 조제지만 남긴다.
+   인쇄물은 화면 색(다크 모드 포함)과 무관하게 흑백으로 고정한다.        */
+#rxSheet{display:none}
+@page{size:A4 portrait;margin:12mm 10mm}
+@media print{
+  html,body{background:#fff !important;background-image:none !important;margin:0 !important;padding:0 !important;min-height:0 !important}
+  body > *{display:none !important}
+  #rxSheet{display:block !important;color:#000;background:#fff;font-size:11px;line-height:1.35}
+  #rxSheet .rx-doc{border:1px solid #000;padding:10px 12px}
+  #rxSheet .rx-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:7px}
+  #rxSheet .rx-clinic{font-size:14px;font-weight:700;letter-spacing:.05em}
+  #rxSheet .rx-date{font-size:10.5px;color:#222;white-space:nowrap}
+  #rxSheet .rx-title{font-size:13px;font-weight:700;margin:0 0 4px}
+  #rxSheet .rx-meta{margin:0 0 7px;font-size:11px;color:#000}
+  #rxSheet .rx-meta b{font-weight:700}
+  #rxSheet table.rx-herbs{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff}
+  #rxSheet table.rx-herbs th,#rxSheet table.rx-herbs td{border:1px solid #000;text-align:center;padding:3px 0;
+    font-weight:400;line-height:1.12;word-break:break-all;vertical-align:middle;overflow:hidden}
+  #rxSheet table.rx-herbs th{height:58px;vertical-align:top}
+  #rxSheet .rx-memo{width:100%;border-collapse:collapse;margin-top:8px}
+  #rxSheet .rx-memo th{width:92px;border:1px solid #000;background:#f2f2f2;font-size:10.5px;font-weight:700;padding:5px 6px;text-align:center}
+  #rxSheet .rx-memo td{border:1px solid #000;padding:5px 8px;font-size:11px;height:22px;vertical-align:middle}
+  #rxSheet .rx-sum{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:5px;
+    border-top:1px solid #000;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -484,16 +514,20 @@ ol.inst b{color:var(--ink)}
           <div id="fEmpty" class="empty">처방을 넣으면 약재별 1첩·총량이 여기에 나옵니다.</div>
           <div id="fUnknown" class="guide" hidden style="background:var(--seal-soft);border-color:color-mix(in srgb,var(--seal) 30%,transparent);color:var(--seal)"></div>
           <div id="fHerbWrap" hidden>
+            <div class="row2" style="margin-bottom:10px">
+              <label class="fld"><span>환자명 <em class="sub">인쇄용·선택</em></span><input class="inp" id="fPatient" autocomplete="off" placeholder="비워두어도 됩니다"></label>
+              <label class="fld"><span>지점·메모 <em class="sub">인쇄용</em></span><input class="inp" id="fMemo" autocomplete="off" placeholder="예: 동래점"></label>
+            </div>
             <div class="herbhead"><span>약재</span><span>1첩 g / 총 g</span></div>
             <ul class="herbgrid" id="fHerbList"></ul>
-            <div class="btnrow"><button class="primary" id="btnCopy">조제지 보기</button><span class="tagline" id="fPackInfo"></span></div>
+            <div class="btnrow"><button class="primary" id="btnPrint">🖨️ 인쇄</button><button class="ghost" id="btnCopy">조제지 보기</button><span class="tagline" id="fPackInfo"></span></div>
           </div>
           <div id="fDetail" class="hint" style="margin-top:10px"></div>
         </div>
       </div>
     </div>
     <div class="foot">
-      <a href="https://mujusang.github.io/habbang/" target="_blank" rel="noopener">표준 합방기 웹 열기</a>
+      <a class="tang" href="https://www.okchundang.com" target="_blank" rel="noopener">🏥 가온자리 본원 탕전실 열기</a>
       <span>정본 2026-12-09 · 551처방</span>
     </div>
   </div>
@@ -591,6 +625,9 @@ ol.inst b{color:var(--ink)}
 </div>
 
 <div id="toast"></div>
+
+<!-- 인쇄 전용 조제지: 화면에서는 숨기고 @media print 에서만 보입니다 -->
+<div id="rxSheet" aria-hidden="true"></div>
 
 <script src="data/habbang.js"></script>
 <script src="calc.js"></script>
@@ -696,6 +733,7 @@ function recalc(){
     $('#fStamp').textContent = '';
     $('#fGuide').innerHTML = '처방명을 넣으면 첩수·봉수와 약재량이 바로 계산됩니다.';
     $('#fDetail').textContent = '';
+    $('#rxSheet').innerHTML = '';
     return;
   }
 
@@ -719,6 +757,9 @@ function recalc(){
     var label = d.name === d.token ? d.token : d.token + '→' + d.name;
     return label + (d.multiplier !== 1 ? ' ×' + num(d.multiplier) : '') + ' ' + d.count + '종';
   }).join(' · ');
+
+  // 인쇄(Ctrl+P 포함) 언제 눌러도 지금 계산된 조제지가 나오도록 늘 최신으로 맞춰 둔다.
+  buildRxSheet();
 }
 
 function fillFormula(expr, opts){
@@ -933,9 +974,11 @@ function initHAB(){
   $('#btnAlias').onclick = openAliasSheet;
   $('#btnClear').onclick = function(){
     $('#fFormula').value = ''; $('#fHerbs').value = ''; $('#fWeight').value = '';
+    $('#fPatient').value = ''; $('#fMemo').value = ''; $('#rxSheet').innerHTML = '';
     recalc(); toast('지웠습니다');
   };
   $('#btnCopy').onclick = function(){ copyRx(); };
+  $('#btnPrint').onclick = printRx;
   $('#btnSaveRec').onclick = function(){
     var t = $('#fFormula').value.trim();
     if (!t) { toast('처방을 먼저 넣어 주세요'); return; }
@@ -999,7 +1042,8 @@ function openAliasSheet(){
 function copyRx(){
   if (!curResult || !Object.keys(curResult.r.herbs).length) { toast('계산할 처방이 없습니다'); return; }
   var txt = HBEngine.copyText(curResult.r.herbs, curResult.m, {
-    formula: curResult.fText, adjust: curResult.hText, cc: 80
+    formula: curResult.fText, adjust: curResult.hText, cc: 80,
+    patient: ($('#fPatient').value || '').trim()
   });
   // 이 화면(아이폰)에서는 clipboard 가 막혀 있으므로, 글자를 그대로 보여 주고 길게 눌러 복사하게 한다.
   openSheet('조제지', '<div class="hint" style="margin:0 0 8px">아래 글자를 길게 눌러 복사하거나, 「복사」를 눌러 보세요.</div>' +
@@ -1018,6 +1062,58 @@ function copyRx(){
         toast(ok ? '복사했습니다' : '글자를 길게 눌러 복사해 주세요');
       };
     });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   조제지 인쇄 — A4 세로 1장, 가로 1줄 표(본초명 세로쓰기)
+   ══════════════════════════════════════════════════════════════════ */
+function buildRxSheet(){
+  if (!curResult || !Object.keys(curResult.r.herbs).length) return false;
+  var r = curResult.r, m = curResult.m;
+  var names = Object.keys(r.herbs);
+  var n = names.length;
+  var patient = ($('#fPatient').value || '').trim();
+  var memo = ($('#fMemo').value || '').trim();
+  var d = new Date();
+  var pad = function(v){ return String(v).padStart(2, '0'); };
+  var stamp = d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
+              ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+
+  // A4 세로: 210mm - 좌우 여백 10mm×2 = 190mm ≈ 718px.
+  // 약재가 많을수록 칸이 좁아지므로 글자 크기를 칸 폭·최대 자릿수에 맞춰 줄인다.
+  var cellPx = 700 / n;
+  var nameFs = Math.max(7, Math.min(11, Math.floor(cellPx - 2.5)));
+  var maxVal = 0;
+  names.forEach(function(h){ maxVal = Math.max(maxVal, Math.round(r.herbs[h] * m.chub)); });
+  var digits = String(maxVal).length;
+  var valFs = Math.max(6.5, Math.min(11, Math.floor((cellPx - 2.5) / (digits * 0.60) * 10) / 10));
+
+  var ths = '', tds = '';
+  names.forEach(function(h){
+    ths += '<th style="font-size:' + nameFs + 'px">' + esc(h).split('').join('<br>') + '</th>';
+    tds += '<td style="font-size:' + valFs + 'px">' + Math.round(r.herbs[h] * m.chub) + '</td>';
+  });
+
+  var who = patient ? esc(patient) + (m.weight ? ' (' + m.weight + 'kg)' : '') : (m.weight ? '체중 ' + m.weight + 'kg' : '');
+  var summary = '총 ' + n + '종 · 1첩 ' + num(m.perChub) + 'g · 총 ' + num(m.total) + 'g';
+
+  $('#rxSheet').innerHTML =
+    '<div class="rx-doc">' +
+      '<div class="rx-head"><span class="rx-clinic">가온자리한의원</span><span class="rx-date">조제일 ' + stamp + '</span></div>' +
+      '<div class="rx-title">' + (who ? '[' + who + '] ' : '') + esc(curResult.fText || '') + ' (총 ' + n + '종)</div>' +
+      '<div class="rx-meta">복용 <b>' + m.days + '일분</b> · <b>' + num(m.chub) + '첩</b> · ' + m.packs + '팩(1일 2회) · 팩당 80cc' +
+        ' &nbsp;|&nbsp; ' + summary +
+        (curResult.hText ? '<br>가감: ' + esc(curResult.hText) : '') + '</div>' +
+      '<table class="rx-herbs"><tr>' + ths + '</tr><tr>' + tds + '</tr></table>' +
+      '<table class="rx-memo"><tr><th>조제 지시</th><td>' + esc(memo) + '</td></tr></table>' +
+      '<div class="rx-sum"><span>' + summary + '</span><span>' + num(m.chub) + '첩 / ' + m.packs + '팩 · ' + m.days + '일분 · 80cc</span></div>' +
+    '</div>';
+  return true;
+}
+
+function printRx(){
+  if (!buildRxSheet()) { toast('계산할 처방이 없습니다'); return; }
+  window.print();
 }
 
 /* ══════════════════════════════════════════════════════════════════
