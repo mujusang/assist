@@ -1194,7 +1194,12 @@ function scStore(id){
 function scSave(id, st){ try { sessionStorage.setItem('cs.' + id, JSON.stringify(st)); } catch(e) {} }
 
 /* ── 환자 전달용 복사 ──────────────────────────────────────────── */
-var PATIENT_URL = 'https://check.gaonnarae.com/';
+var PUBLIC_BASE = 'https://check.gaonnarae.com/p/';
+/* 공용 주소: 한의원 상호·연락처가 뜨지 않고 자가체크만 보인다.
+   주소 뒤에 항목을 붙이면 그 체크리스트가 바로 열린다. */
+function patientLink(f){
+  return PUBLIC_BASE + (f && f.id ? '?item=' + encodeURIComponent(f.id) : '');
+}
 
 function copyFallback(text){
   try {
@@ -1373,7 +1378,6 @@ function scResultText(f, st){
   if (f.rule && f.rule.note) L.push('기준: ' + f.rule.note);
   L.push('');
   L.push('※ 참고용 자가체크입니다. 진료 전에 미리 확인해 오시면 상담이 더 정확하고 빠릅니다.');
-  L.push('가온자리한의원 · ' + PATIENT_URL);
   return tidy(L);
 }
 
@@ -1398,7 +1402,7 @@ function initSC(){
     var f = scCurrent, kind = b.dataset.copy;
     var text = kind === 'list' ? scChecklistText(f)
              : kind === 'result' ? scResultText(f, scStore(f.id))
-             : PATIENT_URL;
+             : patientLink(f);
     copyText(text).then(function(ok){
       if (ok) {
         flashCopied(b);
